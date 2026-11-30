@@ -2408,6 +2408,34 @@
       "order": 86,
       "status": "ready",
       "hidden": false
+    },
+    {
+      "component": "local_credly",
+      "name": "Credly Integration",
+      "subtitle": "",
+      "category": "training",
+      "type": "Admin tool",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "Issue Credly digital badges automatically when students pass a nominated quiz, assignment, AI Knowledge Check or other graded activity. Per-course mappings, background issuing with retries, duplicate protection and an admin report with retry.",
+      "features": [
+        "Credly Integration",
+        "local",
+        "Install: /local/credly/",
+        "Moodle 4.1–5.1 (declared by the supplied plugin; tested on 4.5, 5.0 and 5.1)"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/credly-integration",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/local_credly.jpg",
+      "spotlightEligible": true,
+      "order": 87,
+      "status": "ready",
+      "hidden": false
     }
   ]
 }
