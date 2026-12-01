@@ -121,7 +121,7 @@
       "type": "Activity",
       "accent": "#22c55e",
       "accent2": "#0ea5e9",
-      "description": "Generate interactive revision activities from pasted learning content. 8 activity types: ordering, category sorting, column sorting, card selection, matching pairs, flashcards, true/false swipe, and fill in the blank. Scenario-based mode wraps questions in realistic workplace situations with optional country, industry, and worker level context. Mobile-first with tap and drag modes, unlimited attempts, sounds, confetti, and completion tracking.",
+      "description": "Generate interactive revision activities from pasted learning content. 8 activity types: ordering, category sorting, column sorting, card selection, matching pairs, flashcards, true/false swipe, and fill in the blank. Scenario-based mode wraps questions in realistic workplace situations with optional country, industry, and worker level context. Mobile-first with tap and drag modes, unlimited attempts, sounds, confetti, and completion tracking. Version 1.13.0 adds teacher review before release, a release guard, an administrator Responsible AI overview with CSV export, learner notices and machine-readable AI markers, a site-wide pause switch, and Moodle Design System interfaces. These features support the EU AI Act duties.",
       "features": [
         "Eight activity types",
         "Workplace scenario mode",
@@ -2335,10 +2335,10 @@
       "accent2": "#64748b",
       "description": "Sell face-to-face and blended training from Moodle™ with shared seats, one checkout, card or invoice payment, quotes, waitlists, tax invoices and optional Xero sync.",
       "features": [
-        "Sell Courses for Moodle™",
-        "local",
-        "Install: /local/sellcourses/",
-        "Moodle™ 4.5 LTS to 5.3 (requires 2024100700; supported [405, 503])."
+        "Shared session seats across products",
+        "One checkout for individuals and companies; card or invoice payment",
+        "Quotes, waitlists and tax invoices",
+        "Optional two-way Xero sync"
       ],
       "stat": {
         "value": "",
@@ -2349,7 +2349,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_sellcourses.jpg",
       "spotlightEligible": true,
-      "order": 85,
+      "order": 84,
       "status": "ready",
       "hidden": false
     },
@@ -2363,10 +2363,10 @@
       "accent2": "#64748b",
       "description": "The enrolment method for Sell Courses. Enrols named attendees in the Moodle courses they booked and updates enrolments when a seat is cancelled or moved.",
       "features": [
-        "Sell Courses enrolment",
-        "enrol",
-        "Install: /enrol/sellcourses/",
-        "Moodle™ 4.5 LTS to 5.3 (requires 2024100700; supported [405, 503])."
+        "Automatic enrolment when attendees are named",
+        "Attendee invitations by registration link",
+        "Update enrolments when a seat is cancelled or moved",
+        "Keep access when another booking covers the course"
       ],
       "stat": {
         "value": "",
@@ -2377,7 +2377,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/enrol_sellcourses.jpg",
       "spotlightEligible": true,
-      "order": 86,
+      "order": 85,
       "status": "ready",
       "hidden": false
     },
@@ -2405,7 +2405,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_credly.jpg",
       "spotlightEligible": true,
-      "order": 87,
+      "order": 86,
       "status": "ready",
       "hidden": false
     }
