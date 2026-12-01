@@ -19,6 +19,7 @@
  *
  * @copyright 2026 LMS Labs
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package block_aiplugin_nav
  */
 
 namespace block_aiplugin_nav\local\course_report;
