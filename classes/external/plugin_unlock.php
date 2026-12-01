@@ -27,14 +27,10 @@
 
 namespace block_aiplugin_nav\external;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
-
-use external_api;
-use external_function_parameters;
-use external_value;
-use external_single_structure;
+use block_aiplugin_nav\external\compat\api as external_api;
+use block_aiplugin_nav\external\compat\function_parameters as external_function_parameters;
+use block_aiplugin_nav\external\compat\value as external_value;
+use block_aiplugin_nav\external\compat\single_structure as external_single_structure;
 use context_system;
 
 /**

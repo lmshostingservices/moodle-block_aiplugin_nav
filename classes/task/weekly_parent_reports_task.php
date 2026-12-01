@@ -1,18 +1,28 @@
 <?php
-/**
- * @copyright 2026 LMS Labs
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Scheduled task: weekly progress reports for confirmed guardians.
+ *
+ * @package    block_aiplugin_nav
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 
 namespace block_aiplugin_nav\task;
-
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Send consented weekly student-progress reports to confirmed external guardians.
@@ -20,7 +30,11 @@ defined('MOODLE_INTERNAL') || die();
  * @package block_aiplugin_nav
  */
 final class weekly_parent_reports_task extends \core\task\scheduled_task {
-    /** @return string */
+    /**
+     * Task name shown on the scheduled tasks page.
+     *
+     * @return string
+     */
     public function get_name(): string {
         return get_string('task_weekly_parent_reports', 'block_aiplugin_nav');
     }
@@ -34,8 +48,10 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
         global $DB;
         $dbman = $DB->get_manager();
         $missing = [];
-        foreach (['block_aiplugin_nav_guardian', 'block_aiplugin_nav_guardlink',
-                'block_aiplugin_nav_gtoken', 'block_aiplugin_nav_gmail'] as $table) {
+        foreach (
+            ['block_aiplugin_nav_guardian', 'block_aiplugin_nav_guardlink',
+                'block_aiplugin_nav_gtoken', 'block_aiplugin_nav_gmail'] as $table
+        ) {
             if (!$dbman->table_exists($table)) {
                 $missing[] = $table;
             }
@@ -43,7 +59,11 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
         return $missing;
     }
 
-    /** @return void */
+    /**
+     * Send this week's reports to every guardian who is due one.
+     *
+     * @return void
+     */
     public function execute(): void {
         global $DB;
         $missing = self::missing_tables();
@@ -53,7 +73,7 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
             return;
         }
         $now = time();
-        $dueLinks = $DB->get_records_select(
+        $duelinks = $DB->get_records_select(
             'block_aiplugin_nav_guardlink',
             "status = :status AND frequency IN ('weekly', 'fortnightly', 'monthly') AND confirmedat > 0
              AND consentedby IS NOT NULL AND nextsend <= :now",
@@ -61,15 +81,15 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
             'nextsend ASC, id ASC',
             '*'
         );
-        $dueByGuardian = [];
-        foreach ($dueLinks as $link) {
-            $dueByGuardian[(int)$link->guardianid][(int)$link->id] = $link;
+        $duebyguardian = [];
+        foreach ($duelinks as $link) {
+            $duebyguardian[(int)$link->guardianid][(int)$link->id] = $link;
         }
 
-        foreach ($dueByGuardian as $guardianid => $guardianDueLinks) {
+        foreach ($duebyguardian as $guardianid => $guardianduelinks) {
             $guardian = $DB->get_record('block_aiplugin_nav_guardian', ['id' => $guardianid]);
             if (!$guardian) {
-                foreach ($guardianDueLinks as $link) {
+                foreach ($guardianduelinks as $link) {
                     self::revoke_link($link, $now);
                 }
                 continue;
@@ -77,7 +97,7 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
 
             // A send is triggered by any due subscription, but the message covers
             // every currently active subscription for this guardian.
-            $activeLinks = $DB->get_records_select(
+            $activelinks = $DB->get_records_select(
                 'block_aiplugin_nav_guardlink',
                 "guardianid = :guardianid AND status = :status
                  AND frequency IN ('weekly', 'fortnightly', 'monthly')
@@ -89,12 +109,14 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
             $entries = [];
             $missingprogress = false;
             $missingdueids = [];
-            foreach ($activeLinks as $link) {
+            foreach ($activelinks as $link) {
                 $student = $DB->get_record('user', ['id' => $link->studentid, 'deleted' => 0, 'suspended' => 0]);
                 $course = $DB->get_record('course', ['id' => $link->courseid]);
                 $consenter = $DB->get_record('user', ['id' => $link->consentedby, 'deleted' => 0]);
-                if (!$student || !$course || !$consenter
-                    || !is_enrolled(\context_course::instance((int)$course->id), $student, '', true)) {
+                if (
+                    !$student || !$course || !$consenter
+                    || !is_enrolled(\context_course::instance((int)$course->id), $student, '', true)
+                ) {
                     self::revoke_link($link, $now);
                     continue;
                 }
@@ -104,7 +126,7 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
                 );
                 if (!$report) {
                     $missingprogress = true;
-                    if (isset($guardianDueLinks[(int)$link->id])) {
+                    if (isset($guardianduelinks[(int)$link->id])) {
                         $missingdueids[(int)$link->id] = true;
                         self::log_skipped($guardianid, (int)$link->id, 'student_progress_unavailable', $now);
                     }
@@ -122,7 +144,7 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
             if ($missingprogress) {
                 // Do not send a partial digest. Retry all due links together once
                 // every active subscription can produce its own report.
-                foreach ($guardianDueLinks as $link) {
+                foreach ($guardianduelinks as $link) {
                     $current = $DB->get_record('block_aiplugin_nav_guardlink', ['id' => $link->id]);
                     if (!$current || $current->status !== 'active') {
                         continue;
@@ -144,9 +166,9 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
             if (!$entries) {
                 continue;
             }
-            $entriesById = [];
+            $entriesbyid = [];
             foreach ($entries as $entry) {
-                $entriesById[(int)$entry['link']->id] = true;
+                $entriesbyid[(int)$entry['link']->id] = true;
             }
 
             $message = \block_aiplugin_nav\local\course_report\guardian_reports::aggregate_weekly_message(
@@ -161,9 +183,9 @@ final class weekly_parent_reports_task extends \core\task\scheduled_task {
                 $message['html']
             );
 
-            foreach ($guardianDueLinks as $link) {
+            foreach ($guardianduelinks as $link) {
                 $current = $DB->get_record('block_aiplugin_nav_guardlink', ['id' => $link->id]);
-                if (!$current || $current->status !== 'active' || !isset($entriesById[$current->id])) {
+                if (!$current || $current->status !== 'active' || !isset($entriesbyid[$current->id])) {
                     continue;
                 }
                 $current->nextsend = $sent

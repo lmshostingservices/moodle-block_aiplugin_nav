@@ -16,8 +16,6 @@
 
 namespace block_aiplugin_nav\local\course_report;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Shared read-only lookups for plugin-specific Course Report providers.
  *

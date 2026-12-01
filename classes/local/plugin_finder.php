@@ -163,8 +163,11 @@ class plugin_finder {
             $results[] = [
                 'component' => $row['component'],
                 'score' => (int) round(100 * $row['score'] / $top),
-                'why' => get_string('finder_why_match', 'block_aiplugin_nav',
-                    implode(' · ', array_slice($row['hits'], 0, 4))),
+                'why' => get_string(
+                    'finder_why_match',
+                    'block_aiplugin_nav',
+                    implode(' · ', array_slice($row['hits'], 0, 4))
+                ),
             ];
         }
         return ['results' => $results, 'terms' => array_values($qconcepts)];
@@ -181,14 +184,18 @@ class plugin_finder {
         if ((string) get_config('block_aiplugin_nav', 'finder_ai') === 'off') {
             return 'off';
         }
-        if (!class_exists('\core_ai\manager') || !class_exists('\core_ai\aiactions\generate_text') ||
-                !class_exists('\core\di')) {
+        if (
+            !class_exists('\core_ai\manager') || !class_exists('\core_ai\aiactions\generate_text') ||
+                !class_exists('\core\di')
+        ) {
             return 'unavailable';
         }
         try {
             $manager = \core\di::get(\core_ai\manager::class);
-            if (method_exists($manager, 'is_action_available') &&
-                    !$manager->is_action_available(\core_ai\aiactions\generate_text::class)) {
+            if (
+                method_exists($manager, 'is_action_available') &&
+                    !$manager->is_action_available(\core_ai\aiactions\generate_text::class)
+            ) {
                 return 'unavailable';
             }
             if (method_exists($manager, 'get_user_policy_status') && !$manager->get_user_policy_status($userid)) {
@@ -214,8 +221,10 @@ class plugin_finder {
                 return (bool) $manager->user_policy_accepted($userid, $contextid);
             }
         } catch (\Throwable $e) {
-            debugging('block_aiplugin_nav finder: could not record AI policy acceptance: ' . $e->getMessage(),
-                DEBUG_DEVELOPER);
+            debugging(
+                'block_aiplugin_nav finder: could not record AI policy acceptance: ' . $e->getMessage(),
+                DEBUG_DEVELOPER
+            );
         }
         return false;
     }
@@ -415,9 +424,11 @@ class plugin_finder {
         foreach ((array) ($entry['features'] ?? []) as $feature) {
             $feature = trim((string) $feature);
             $lower = \core_text::strtolower($feature);
-            if ($feature === '' || $lower === $name || preg_match('/^(install:|moodle)/i', $feature) ||
+            if (
+                $feature === '' || $lower === $name || preg_match('/^(install:|moodle)/i', $feature) ||
                     preg_match('/^(mod|local|tool|theme|block|assignsubmission|activity module|local plugin|' .
-                        'block plugin|availability condition)$/i', $feature)) {
+                        'block plugin|availability condition)$/i', $feature)
+            ) {
                 continue;
             }
             $out[] = $feature;
@@ -440,10 +451,14 @@ class plugin_finder {
         $canon = self::canon();
         $stop = array_flip(finder_index::stopwords());
         $text = \core_text::strtolower($text);
-        $text = str_replace(['2fa', 'e-mail', 'log in', 'sign in', 'read aloud', 'long answer', 'multiple choice',
+        $text = str_replace(
+            ['2fa', 'e-mail', 'log in', 'sign in', 'read aloud', 'long answer', 'multiple choice',
             'two factor', 'two-factor', 'ai-written', 'ai written'],
             ['twofactor', 'email', 'login', 'signin', 'narrate', 'longanswer', 'multichoice', 'twofactor', 'twofactor',
-                'aiwritten', 'aiwritten'], $text);
+            'aiwritten',
+            'aiwritten'],
+            $text
+        );
         $words = preg_split('/[^\p{L}\p{N}]+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
         $out = [];
         foreach ($words as $word) {
@@ -547,7 +562,7 @@ class plugin_finder {
      * @return mixed
      */
     private static function decode_json(string $text) {
-        $text = trim(preg_replace('/^```(?:json)?|```$/m', '', $text));
+        $text = trim(preg_replace('/^\x60{3}(?:json)?|\x60{3}$/m', '', $text));
         $start = strpos($text, '{');
         $end = strrpos($text, '}');
         if ($start === false || $end === false || $end <= $start) {

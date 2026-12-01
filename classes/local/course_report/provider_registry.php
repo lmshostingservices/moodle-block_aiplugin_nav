@@ -16,8 +16,6 @@
 
 namespace block_aiplugin_nav\local\course_report;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Read-only provider registry used by the Course Report.
  *

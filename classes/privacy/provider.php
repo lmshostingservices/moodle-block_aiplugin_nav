@@ -21,7 +21,7 @@
  *
  * @package    block_aiplugin_nav
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace block_aiplugin_nav\privacy;
@@ -39,7 +39,7 @@ use core_privacy\local\request\writer;
  *
  * @package    block_aiplugin_nav
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements
     \core_privacy\local\metadata\provider,
@@ -269,7 +269,8 @@ class provider implements
                     );
                     $userlist->add_from_sql(
                         'suggestedby',
-                        'SELECT suggestedby FROM {block_aiplugin_nav_qreview} WHERE courseid = :courseid AND suggestedby IS NOT NULL',
+                        'SELECT suggestedby FROM {block_aiplugin_nav_qreview} '
+                            . 'WHERE courseid = :courseid AND suggestedby IS NOT NULL',
                         ['courseid' => $context->instanceid]
                     );
                 }
@@ -300,32 +301,33 @@ class provider implements
                 $links = self::table_exists('block_aiplugin_nav_guardlink')
                     && self::table_exists('block_aiplugin_nav_guardian')
                     ? $DB->get_records_sql(
-                    "SELECT gl.*, g.firstname AS guardianfirstname, g.lastname AS guardianlastname, g.email
+                        "SELECT gl.*, g.firstname AS guardianfirstname, g.lastname AS guardianlastname, g.email
                        FROM {block_aiplugin_nav_guardlink} gl
                        JOIN {block_aiplugin_nav_guardian} g ON g.id = gl.guardianid
                       WHERE gl.courseid = :courseid AND (gl.studentid = :studentid OR gl.consentedby = :consentedby)",
-                    [
+                        [
                         'courseid' => $context->instanceid,
                         'studentid' => $user->id,
                         'consentedby' => $user->id,
-                    ]
+                        ]
                     ) : [];
                 $reviews = self::table_exists('block_aiplugin_nav_qreview')
                     ? $DB->get_records_select(
-                    'block_aiplugin_nav_qreview',
-                    'courseid = :courseid AND (reviewedby = :reviewedby OR suggestedby = :suggestedby)',
-                    [
+                        'block_aiplugin_nav_qreview',
+                        'courseid = :courseid AND (reviewedby = :reviewedby OR suggestedby = :suggestedby)',
+                        [
                         'courseid' => $context->instanceid,
                         'reviewedby' => $user->id,
                         'suggestedby' => $user->id,
-                    ]
+                        ]
                     ) : [];
                 if ($links) {
                     $exportlinks = [];
                     foreach ($links as $link) {
                         $mailhistory = [];
                         if (self::table_exists('block_aiplugin_nav_gmail')) {
-                            foreach ($DB->get_records('block_aiplugin_nav_gmail', ['linkid' => $link->id], 'timecreated ASC') as $mail) {
+                            $mails = $DB->get_records('block_aiplugin_nav_gmail', ['linkid' => $link->id], 'timecreated ASC');
+                            foreach ($mails as $mail) {
                                 $mailhistory[] = [
                                     'status' => $mail->status,
                                     'error_code' => $mail->error,
@@ -610,8 +612,10 @@ class provider implements
                 $DB->delete_records('block_aiplugin_nav_gmail', ['linkid' => $link->id]);
             }
             $DB->delete_records('block_aiplugin_nav_guardlink', ['id' => $link->id]);
-            if (!$DB->record_exists('block_aiplugin_nav_guardlink', ['guardianid' => $link->guardianid])
-                && self::table_exists('block_aiplugin_nav_guardian')) {
+            if (
+                !$DB->record_exists('block_aiplugin_nav_guardlink', ['guardianid' => $link->guardianid])
+                && self::table_exists('block_aiplugin_nav_guardian')
+            ) {
                 $DB->delete_records('block_aiplugin_nav_guardian', ['id' => $link->guardianid]);
             }
         }

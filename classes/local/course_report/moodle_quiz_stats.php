@@ -23,8 +23,6 @@
 
 namespace block_aiplugin_nav\local\course_report;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Read-only per-question statistics for standard Moodle quizzes.
  *

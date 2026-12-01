@@ -24,14 +24,10 @@
 
 namespace block_aiplugin_nav\external;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
-
-use external_api;
-use external_function_parameters;
-use external_value;
-use external_single_structure;
+use block_aiplugin_nav\external\compat\api as external_api;
+use block_aiplugin_nav\external\compat\function_parameters as external_function_parameters;
+use block_aiplugin_nav\external\compat\value as external_value;
+use block_aiplugin_nav\external\compat\single_structure as external_single_structure;
 
 /**
  * External service to fetch credit balance from lms-labs.com.
@@ -52,6 +48,7 @@ class get_credits extends external_api {
     /**
      * Fetch credit balance, optionally bypassing the normal five-minute cache.
      *
+     * @param bool $force Refresh the balance now instead of using the five-minute cache.
      * @return array Credits info.
      */
     public static function execute($force = false) {
@@ -123,31 +120,33 @@ class get_credits extends external_api {
         // Vultr/datacenter IPs; lms-labs.com second: may be blocked by datacenter firewall).
         // FIX-ENDPOINT-ORDER (v2.4.17): same root cause as check_versions.php — lms-labs.com
         // Is unreachable from Vultr-hosted Moodle servers so credits never loaded.
-        $query    = '?siteId=' . rawurlencode($siteid) . '&apiKey=' . rawurlencode($apikey);
+        // The credentials go in request headers, not the URL, so the API key never lands in web
+        // server or proxy access logs. Servers that do not read the headers yet answer
+        // 400 "siteId and apiKey required"; only then is the request repeated the old way, with
+        // the credentials in the query string. That fallback can be removed once every
+        // LMS Labs endpoint accepts the headers.
         $endpoints = [
-            'https://ai-grader-site-nct185.replit.app/api/credits' . $query,
-            'https://lms-labs.com/api/credits' . $query,
+            'https://ai-grader-site-nct185.replit.app/api/credits',
+            'https://lms-labs.com/api/credits',
         ];
+        $headers = [
+            'Accept: application/json',
+            'X-Site-Id: ' . $siteid,
+            'X-Api-Key: ' . $apikey,
+        ];
+        $legacyquery = '?siteId=' . rawurlencode($siteid) . '&apiKey=' . rawurlencode($apikey);
 
         // Moodle's \curl class lives in filelib.php — load it explicitly.
         require_once($CFG->libdir . '/filelib.php');
 
         $data = null;
         foreach ($endpoints as $url) {
-            $curl = new \curl();
-            $curl->setopt([
-                'CURLOPT_TIMEOUT'        => 5,
-                'CURLOPT_CONNECTTIMEOUT' => 3,
-                'CURLOPT_SSL_VERIFYPEER' => true,
-                'CURLOPT_FOLLOWLOCATION' => false,
-            ]);
-            $curl->setHeader(['Accept: application/json']);
-            $response = $curl->get($url);
-            $httpcode = (int)($curl->info['http_code'] ?? 0);
-
+            [$httpcode, $response] = self::request($url, $headers);
+            if ($httpcode === 400 && stripos((string) $response, 'siteId and apiKey required') !== false) {
+                [$httpcode, $response] = self::request($url . $legacyquery, ['Accept: application/json']);
+            }
             if ($httpcode === 200 && !empty($response)) {
-                $decoded = json_decode($response, true);
-                $balance = self::normalise($decoded);
+                $balance = self::normalise(json_decode($response, true));
                 if ($balance !== null) {
                     $data = $balance;
                     break;
@@ -166,7 +165,32 @@ class get_credits extends external_api {
         return $data + ['cached' => false, 'success' => true];
     }
 
-    /** Validate balances without rounding fractional credits or inventing zero. */
+    /**
+     * One GET request to the credits API.
+     *
+     * @param string $url Endpoint URL.
+     * @param array $headers Request headers.
+     * @return array [HTTP status code, response body]
+     */
+    private static function request(string $url, array $headers): array {
+        $curl = new \curl();
+        $curl->setopt([
+            'CURLOPT_TIMEOUT'        => 5,
+            'CURLOPT_CONNECTTIMEOUT' => 3,
+            'CURLOPT_SSL_VERIFYPEER' => true,
+            'CURLOPT_FOLLOWLOCATION' => false,
+        ]);
+        $curl->setHeader($headers);
+        $response = $curl->get($url);
+        return [(int) ($curl->info['http_code'] ?? 0), (string) $response];
+    }
+
+    /**
+     * Validate balances without rounding fractional credits or inventing zero.
+     *
+     * @param mixed $data Decoded API response.
+     * @return array|null Normalised balance, or null when the response is not a valid balance.
+     */
     private static function normalise($data) {
         if (!is_array($data) || (isset($data['success']) && $data['success'] !== true)) {
             return null;
@@ -175,10 +199,12 @@ class get_credits extends external_api {
         if ($raw === 'unlimited' || $raw === -1 || $raw === '-1' || $raw === -1.0) {
             return ['credits' => 'unlimited', 'creditsRaw' => '-1', 'isUnlimited' => true];
         }
-        if ((!is_string($raw) && !is_int($raw) && !is_float($raw)) ||
+        if (
+            (!is_string($raw) && !is_int($raw) && !is_float($raw)) ||
                 !preg_match('/^\d+(?:\.\d+)?$/D', (string)$raw) ||
                 !is_finite((float)$raw) || (float)$raw < 0 ||
-                (!empty($data['isUnlimited']))) {
+                (!empty($data['isUnlimited']))
+        ) {
             return null;
         }
         return ['credits' => (string)$raw, 'creditsRaw' => (string)$raw, 'isUnlimited' => false];

@@ -19,8 +19,6 @@ namespace block_aiplugin_nav\local\course_report\providers;
 use block_aiplugin_nav\local\course_report\activity_provider;
 use block_aiplugin_nav\local\course_report\activity_provider_base;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Course Report data provider for AI Safety Hazards.
  *
@@ -41,7 +39,9 @@ final class ai_safety_hazards extends activity_provider_base implements activity
     /**
      * Metrics for the report.
      *
-     * @return array
+     * @param int $cmid Course module ID.
+     * @param int $userid Learner's user ID.
+     * @return array|null
      */
     public static function metrics(int $cmid, int $userid): ?array {
         global $DB;

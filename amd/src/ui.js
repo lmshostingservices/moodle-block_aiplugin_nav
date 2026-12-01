@@ -586,6 +586,8 @@ row;
      * @param {Object} it Plugin payload object.
      * @return {string}
      */
+    // One-pass renderer with many optional fields; split it in a later refactor, not in a release fix.
+    // eslint-disable-next-line complexity
     function plugTail(it) {
         if (it.status === 'pending') {
             return '<span class="ainav2-state ainav2-testing">Release pending</span>' +
@@ -762,7 +764,7 @@ row;
         var root = els.root;
         var html = '';
 
-        html += '<div class="ainav2-bhead">';
+        html += '<div class="ainav2-bheadq"><div class="ainav2-bhead">';
         html += '  <div class="ainav2-brandrow" data-help="block" tabindex="0">';
         html += '    <div class="ainav2-btext"><a href="https://lms-labs.com/" target="_blank" ' +
             'rel="noopener noreferrer" class="ainav2-logo-panel" aria-label="LMS Labs website">' +
@@ -818,7 +820,7 @@ row;
             html += '  <div class="ainav2-fxslot" id="ainav2-fxslot"></div>';
         }
         html += '  </div>';
-        html += '</div>';
+        html += '</div></div>';
 
         html += '<div class="ainav2-home" id="ainav2-home">';
         html += '  <div class="ainav2-spot" id="ainav2-spot"></div>';
@@ -977,13 +979,17 @@ out = '';
     /**
      * Render the four nav cards, counts computed from the payload.
      */
+    // One-pass renderer with many optional fields; split it in a later refactor, not in a release fix.
+    // eslint-disable-next-line complexity
     function renderCards() {
         var counts = DATA.counts || {};
         var installed = counts.installed || 0;
         var updates = counts.updates || 0;
-        var updateSummary = checkState === 'done' ? updates + ' updates' :
-            (checkState === 'checking' ? 'checking updates' :
-                (checkState === 'failed' ? 'update check failed' : 'updates not checked'));
+        var updateSummary = {
+            done: updates + ' updates',
+            checking: 'checking updates',
+            failed: 'update check failed'
+        }[checkState] || 'updates not checked';
         var cards = [];
         if (isAdmin() && DATA.plugins && DATA.plugins.length) {
             cards.push({
@@ -1177,7 +1183,8 @@ desc;
         return '<div class="ainav2-update-popover" id="ainav2-update-popover" role="region" ' +
             'aria-label="Plugin update details" hidden>' +
             '<div class="ainav2-update-pophead"><strong>Version changes</strong>' +
-            '<button class="ainav2-update-close" type="button" data-update-close="1" aria-label="Close update details">×</button></div>' +
+            '<button class="ainav2-update-close" type="button" data-update-close="1" ' +
+            'aria-label="Close update details">×</button></div>' +
             body + '</div>';
     }
 
@@ -1456,10 +1463,20 @@ out = '<div class="ainav2-famhead" data-help="family" tabindex="0">Our software<
     var creditEpoch = 0;
     var creditLastRequestAt = 0;
 
+    /**
+     * How long to wait before the next automatic balance check: 5 minutes, doubling after failures, up to 15.
+     *
+     * @returns {number} Milliseconds.
+     */
     function creditRefreshInterval() {
         return Math.min(900000, 300000 * Math.pow(2, creditFailures));
     }
 
+    /**
+     * Show a short status line under the credits balance.
+     *
+     * @param {string} message
+     */
     function creditStatus(message) {
         var node = document.getElementById('ainav2-creditstatus');
         if (node) {
@@ -1467,6 +1484,9 @@ out = '<div class="ainav2-famhead" data-help="family" tabindex="0">Our software<
         }
     }
 
+    /**
+     * Schedule the next automatic balance check while the page is visible.
+     */
     function scheduleCredits() {
         clearTimeout(creditTimer);
         if (!document.hidden && document.getElementById('ainav2-creditrefresh')) {
@@ -1478,6 +1498,11 @@ out = '<div class="ainav2-famhead" data-help="family" tabindex="0">Our software<
         }
     }
 
+    /**
+     * Load the credits balance, from Moodle's five-minute cache unless forced.
+     *
+     * @param {boolean} force Ask for a fresh balance now.
+     */
     function loadCredits(force) {
         if (!DATA.cancredits || creditBusy || document.hidden) {
             return;
@@ -1491,12 +1516,20 @@ out = '<div class="ainav2-famhead" data-help="family" tabindex="0">Our software<
         creditLastRequestAt = Date.now();
         var epoch = creditEpoch;
         creditStatus(creditKnown ? 'Refreshing — showing last known balance…' : 'Loading balance…');
+        /**
+         * Record the outcome of this balance request and schedule the next one.
+         *
+         * @param {boolean} ok Whether the request returned a balance.
+         */
         function finish(ok) {
             creditBusy = false;
             creditFailures = ok ? 0 : Math.min(creditFailures + 1, 3);
-            creditStatus(ok ? 'Balance updated.' :
-                (creditKnown ? 'Refresh failed — showing last known balance. Try Refresh credits.' :
-                    'Balance unavailable. Try Refresh credits.'));
+            var message = 'Balance updated.';
+            if (!ok) {
+                message = creditKnown ? 'Refresh failed — showing last known balance. Try Refresh credits.' :
+                    'Balance unavailable. Try Refresh credits.';
+            }
+            creditStatus(message);
             scheduleCredits();
         }
         Ajax.call([{
@@ -1532,6 +1565,9 @@ out = '<div class="ainav2-famhead" data-help="family" tabindex="0">Our software<
         }]);
     }
 
+    /**
+     * Start automatic balance refreshes and the Refresh credits button, replacing any earlier listeners.
+     */
     function startCredits() {
         if (creditCleanup) {
             creditCleanup();
@@ -1539,6 +1575,9 @@ out = '<div class="ainav2-famhead" data-help="family" tabindex="0">Our software<
         creditKnown = false;
         var debounce = null;
         var lastReturn = 0;
+        /**
+         * Refresh after the page becomes visible again, at most once every 1.5 seconds.
+         */
         function refresh() {
             clearTimeout(debounce);
             if (document.hidden) {
@@ -1555,9 +1594,17 @@ out = '<div class="ainav2-famhead" data-help="family" tabindex="0">Our software<
             }, 250);
         }
         var button = document.getElementById('ainav2-creditrefresh');
+        /**
+         * The Refresh credits button: always asks for a fresh balance.
+         */
         function manual() {
             loadCredits(true);
         }
+        /**
+         * Stop timers when the page is hidden or put in the back-forward cache.
+         *
+         * @param {Event} event pagehide event.
+         */
         function hide(event) {
             if (event.persisted) {
                 clearTimeout(debounce);

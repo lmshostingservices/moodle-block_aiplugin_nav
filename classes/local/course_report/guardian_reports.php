@@ -23,8 +23,6 @@
 
 namespace block_aiplugin_nav\local\course_report;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Consent-bound external guardian reports with hash-only signed link tokens.
  *
@@ -349,7 +347,8 @@ final class guardian_reports {
             $reporttoken = self::create_token((int)$link->id, 'report', self::REPORT_TTL);
             $unsubtoken = self::create_token((int)$link->id, 'unsubscribe', self::UNSUBSCRIBE_TTL);
             $reporturl = (new \moodle_url('/blocks/aiplugin_nav/guardian_report.php', ['token' => $reporttoken]))->out(false);
-            $unsubscribeurl = (new \moodle_url('/blocks/aiplugin_nav/guardian_unsubscribe.php', ['token' => $unsubtoken]))->out(false);
+            $unsubscribeurl = new \moodle_url('/blocks/aiplugin_nav/guardian_unsubscribe.php', ['token' => $unsubtoken]);
+            $unsubscribeurl = $unsubscribeurl->out(false);
             $studentname = fullname($student);
             $coursename = format_string((string)$course->fullname);
             $percent = $progress['report']['percent'] === null

@@ -386,8 +386,10 @@ class block_aiplugin_nav_payload {
      * @return array|null
      */
     private static function build_finder(bool $audience): ?array {
-        if (!$audience || (string) get_config('block_aiplugin_nav', 'finder_enabled') === '0'
-                || !\block_aiplugin_nav\external\find_plugins::allowed()) {
+        if (
+            !$audience || (string) get_config('block_aiplugin_nav', 'finder_enabled') === '0'
+                || !\block_aiplugin_nav\external\find_plugins::allowed()
+        ) {
             return null;
         }
         $keys = ['ai_failed', 'ai_off', 'ai_policy', 'ai_policy_accept', 'ai_unavailable', 'ask_admin',
@@ -401,8 +403,11 @@ class block_aiplugin_nav_payload {
         foreach ($keys as $key) {
             $strings[$key] = get_string('finder_' . $key, 'block_aiplugin_nav');
         }
-        $strings['ask_text'] = get_string('finder_ask_text', 'block_aiplugin_nav',
-            (object) ['name' => '{name}', 'need' => '{need}', 'docs' => '{docs}']);
+        $strings['ask_text'] = get_string(
+            'finder_ask_text',
+            'block_aiplugin_nav',
+            (object) ['name' => '{name}', 'need' => '{need}', 'docs' => '{docs}']
+        );
 
         $topics = [];
         foreach (\block_aiplugin_nav\local\finder_index::topics() as $topic) {
@@ -1481,7 +1486,8 @@ class block_aiplugin_nav_payload {
                 'name'   => 'VoxRefine',
                 'url'    => 'https://voxrefine.app/',
                 'kind'   => 'Audio',
-                'desc'   => 'Reduces breaths in voiceovers using a sample of your own breathing, without changing recording timing.',
+                'desc'   => 'Reduces breaths in voiceovers using a sample of your own breathing, '
+                    . 'without changing recording timing.',
                 'price'  => '$10 USD per full WAV · Free 30-second preview',
                 'colour' => '#E5583A',
                 'logo'   => '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'

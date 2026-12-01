@@ -23,8 +23,6 @@
 
 namespace block_aiplugin_nav\local\course_report;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Read-only Knowledge Check question statistics for teachers.
  *
@@ -369,8 +367,7 @@ final class question_stats {
      * Return the share of linked remedial checks answered correctly.
      *
      * @param int $kcid
-     * @param int $questionid
-     * @return float|null
+     * @return array
      */
     private static function remedial_pass_rates(int $kcid): array {
         global $DB;

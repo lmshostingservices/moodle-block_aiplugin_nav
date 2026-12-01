@@ -152,7 +152,9 @@ final class view {
         }
         // Students needing help first: most overdue lessons, then lowest check score.
         usort($rows, static function (array $a, array $b): int {
-            return [$b['overdue'], $a['kc'] ?? 101, $a['student']['name']] <=> [$a['overdue'], $b['kc'] ?? 101, $b['student']['name']];
+            $left = [$b['overdue'], $a['kc'] ?? 101, $a['student']['name']];
+            $right = [$a['overdue'], $b['kc'] ?? 101, $b['student']['name']];
+            return $left <=> $right;
         });
         $toreview = count(array_filter($questions, static fn(array $q): bool => $q['verdict'] === 'Check the question'));
         $gaps = count(array_filter($questions, static fn(array $q): bool => $q['verdict'] === 'Learning gap'));
@@ -189,7 +191,10 @@ final class view {
         foreach ($lessons as $index => $lesson) {
             $num = preg_match('/^Lesson\s+(\d+)/i', $lesson['title'], $m) ? $m[1] : $index + 1;
             $title = trim(preg_replace('/^Lesson\s+\d+\s*[·:\-–]\s*/u', '', $lesson['title']));
-            $duelabel = isset($due[$index]) ? $str('cr_due', userdate($due[$index], get_string('strftimedateshort', 'langconfig'))) : '';
+            $duelabel = '';
+            if (isset($due[$index])) {
+                $duelabel = $str('cr_due', userdate($due[$index], get_string('strftimedateshort', 'langconfig')));
+            }
             $head .= html_writer::tag(
                 'th',
                 html_writer::div($str('coursereport_lesson') . ' ' . $num, 'cr-lesson-num') .
@@ -205,7 +210,8 @@ final class view {
             $student = $row['student'];
             $url = new moodle_url('/blocks/aiplugin_nav/student_report.php', ['courseid' => $course->id,
                 'studentid' => $student['id']]);
-            $cells = html_writer::tag('th', html_writer::link($url, s($student['name'])), ['scope' => 'row', 'class' => 'cr-col-student']);
+            $studentlink = html_writer::link($url, s($student['name']));
+            $cells = html_writer::tag('th', $studentlink, ['scope' => 'row', 'class' => 'cr-col-student']);
             foreach ($row['states'] as $index => $state) {
                 $cells .= html_writer::tag('td', self::cell($state, $str('cr_state_' . $state)), ['class' => 'cr-col-lesson']);
             }
@@ -249,8 +255,14 @@ final class view {
         $total = count($lessons);
         $percent = $total ? (int)round($done / $total * 100) : 0;
         $kc = $student['knowledgecheck'] ?? null;
-        $headline = $overdue ? $str($overdue === 1 ? 'cr_headline_behind_one' : 'cr_headline_behind', ['name' => $user->firstname, 'count' => $overdue])
-            : ($done === $total && $total ? $str('cr_headline_done', $user->firstname) : $str('cr_headline_ontrack', $user->firstname));
+        if ($overdue) {
+            $behindkey = $overdue === 1 ? 'cr_headline_behind_one' : 'cr_headline_behind';
+            $headline = $str($behindkey, ['name' => $user->firstname, 'count' => $overdue]);
+        } else if ($done === $total && $total) {
+            $headline = $str('cr_headline_done', $user->firstname);
+        } else {
+            $headline = $str('cr_headline_ontrack', $user->firstname);
+        }
         $tone = $overdue ? 'overdue' : 'done';
 
         $out = html_writer::start_div('cr-student');
@@ -317,7 +329,8 @@ final class view {
             );
         };
         $out .= html_writer::start_div('cr-two');
-        $out .= html_writer::div(html_writer::tag('h3', $str('cr_lessonbylesson'), ['class' => 'cr-card-title']) . $squares, 'cr-card');
+        $lessontitle = html_writer::tag('h3', $str('cr_lessonbylesson'), ['class' => 'cr-card-title']);
+        $out .= html_writer::div($lessontitle . $squares, 'cr-card');
         $out .= html_writer::start_div('cr-stack');
         $out .= html_writer::div(html_writer::tag('h3', $str('cr_doingwell'), ['class' => 'cr-card-title cr-title-good']) .
             $list($strong, $str('cr_nothing_yet')), 'cr-card');

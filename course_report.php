@@ -131,7 +131,9 @@ if ($tab === 'questions') {
         $cards = [];
         $priority = ['Check the question' => 0, 'Learning gap' => 1, 'Working well' => 2, 'Too easy' => 3];
         usort($questions, static function (array $a, array $b) use ($priority): int {
-            return [$priority[$a['verdict']] ?? 9, $a['correctpercent'] ?? 101] <=> [$priority[$b['verdict']] ?? 9, $b['correctpercent'] ?? 101];
+            $left = [$priority[$a['verdict']] ?? 9, $a['correctpercent'] ?? 101];
+            $right = [$priority[$b['verdict']] ?? 9, $b['correctpercent'] ?? 101];
+            return $left <=> $right;
         });
         foreach ($questions as $question) {
             $questionkey = $question['cmid'] . ':' . $question['questionid'];
@@ -221,7 +223,8 @@ if ($tab === 'questions') {
                         'class' => 'form-control',
                     ]);
                     foreach (['accept', 'edit', 'dismiss'] as $decision) {
-                            $form .= html_writer::tag('button', get_string('coursereport_review_' . $decision, 'block_aiplugin_nav'), [
+                            $reviewlabel = get_string('coursereport_review_' . $decision, 'block_aiplugin_nav');
+                            $form .= html_writer::tag('button', $reviewlabel, [
                                 'type' => 'submit',
                                 'name' => 'reviewaction',
                                 'value' => $decision,
@@ -264,7 +267,8 @@ if ($tab === 'questions') {
                 ]);
                 $form .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'id', 'value' => $courseid]);
                 $form .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'cmid', 'value' => $question['cmid']]);
-                $form .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'questionid', 'value' => $question['questionid']]);
+                $hiddenqid = ['type' => 'hidden', 'name' => 'questionid', 'value' => $question['questionid']];
+                $form .= html_writer::empty_tag('input', $hiddenqid);
                 $form .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'source', 'value' => $source]);
                 $form .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
                 $form .= html_writer::tag(
@@ -289,7 +293,8 @@ if ($tab === 'questions') {
             ]);
             $markform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'id', 'value' => $courseid]);
             $markform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'cmid', 'value' => $question['cmid']]);
-            $markform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'questionid', 'value' => $question['questionid']]);
+            $hiddenqid = ['type' => 'hidden', 'name' => 'questionid', 'value' => $question['questionid']];
+            $markform .= html_writer::empty_tag('input', $hiddenqid);
             $markform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'source', 'value' => $source]);
             $markform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'reviewaction', 'value' => 'mark']);
             $markform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
@@ -332,6 +337,7 @@ if ($tab === 'questions') {
             $trendtext = [];
             foreach ($question['weekly'] as $trendrow) {
                 $trendtext[] = s($trendrow['week']) . ': ' . format_float($trendrow['correctpercent'], 0) . '%';
+                $questionanchor = 'q-' . $question['cmid'] . '-' . $question['questionid'];
             }
             $cards[] = html_writer::div(
                 html_writer::div(
@@ -340,7 +346,7 @@ if ($tab === 'questions') {
                     ($question['lesson'] !== '' ? ' · ' . $question['lesson'] : ''), 'crq-where'),
                     'crq-head'
                 ) .
-                html_writer::div($question['question'], 'crq-question', ['id' => 'q-' . $question['cmid'] . '-' . $question['questionid']]) .
+                html_writer::div($question['question'], 'crq-question', ['id' => $questionanchor]) .
                 html_writer::div(
                     html_writer::div(
                         $stat($correct, get_string('coursereport_correct', 'block_aiplugin_nav')) .

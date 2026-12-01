@@ -154,24 +154,39 @@ function createSpotlight(opts) {
             esc(item.component) + '">' + icon(label) + esc(str(label)) + '</button>';
     };
 
+    /**
+     * The main call to action for a spotlight item: pending, open, price unavailable, pricing link or get.
+     *
+     * @param {Object} item Spotlight item.
+     * @returns {string} HTML.
+     */
+    const mainCtaHtml = (item) => {
+        const unavailable = '<span class="ainav2-sp-btn ainav2-sp-btng">Price unavailable · acquisition disabled</span>';
+        if (item.pending) {
+            return '<span class="ainav2-sp-btn ainav2-sp-btng">Release pending · not ready to install</span>';
+        }
+        if (item.installed) {
+            return openHtml(item);
+        }
+        if (item.acquisitionMode === 'price-unavailable' ||
+                (item.acquisitionMode === 'credit-unlock' && !hasKnownPaidCreditPrice(item))) {
+            return unavailable;
+        }
+        if (item.acquisitionMode === 'usd-purchase') {
+            const usdPrice = validatedUsdValue(item.acquisitionPriceUsd);
+            if (usdPrice === null || usdPrice <= 0) {
+                return unavailable;
+            }
+            return '<a class="ainav2-sp-btn ainav2-sp-btnp" href="' + esc(item.docs || 'https://lms-labs.com/plugins') +
+                '" target="_blank" rel="noopener">' + icon('docs') + 'View pricing · $' + usdPrice.toFixed(2) + ' USD</a>';
+        }
+        return '<button type="button" class="ainav2-sp-btn ainav2-sp-btnp" data-sp-act="get" data-sp-c="' + esc(item.component) +
+            '">' + icon('down') + esc(str('get')) + '<span class="ainav2-sp-price">' +
+            esc(hasKnownPaidCreditPrice(item) ? str('creditsshort', fmt(item.credits)) : '') + '</span></button>';
+    };
+
     const ctaHtml = (item, inModal) => {
-        const priceUnavailable = item.acquisitionMode === 'price-unavailable' ||
-            (item.acquisitionMode === 'credit-unlock' && !hasKnownPaidCreditPrice(item));
-        const usdPrice = validatedUsdValue(item.acquisitionPriceUsd);
-        const main = item.pending
-            ? '<span class="ainav2-sp-btn ainav2-sp-btng">Release pending · not ready to install</span>'
-            : item.installed
-            ? openHtml(item)
-            : priceUnavailable
-            ? '<span class="ainav2-sp-btn ainav2-sp-btng">Price unavailable · acquisition disabled</span>'
-            : item.acquisitionMode === 'usd-purchase'
-            ? (usdPrice === null || usdPrice <= 0
-                ? '<span class="ainav2-sp-btn ainav2-sp-btng">Price unavailable · acquisition disabled</span>'
-                : '<a class="ainav2-sp-btn ainav2-sp-btnp" href="' + esc(item.docs || 'https://lms-labs.com/plugins') +
-                    '" target="_blank" rel="noopener">' + icon('docs') + 'View pricing · $' + usdPrice.toFixed(2) + ' USD</a>')
-            : '<button type="button" class="ainav2-sp-btn ainav2-sp-btnp" data-sp-act="get" data-sp-c="' + esc(item.component) +
-                '">' + icon('down') + esc(str('get')) + '<span class="ainav2-sp-price">' +
-                esc(hasKnownPaidCreditPrice(item) ? str('creditsshort', fmt(item.credits)) : '') + '</span></button>';
+        const main = mainCtaHtml(item);
         if (!inModal) {
             return main + '<button type="button" class="ainav2-sp-btn ainav2-sp-btng" data-sp-act="info" data-sp-c="' +
                 esc(item.component) + '">' + icon('info') + esc(str('moreinfo')) + '</button>';
@@ -488,6 +503,12 @@ function find(sp, component) {
     return sp.all.find(i => i.component === component) || null;
 }
 
+/**
+ * A credit price as a safe non-negative integer, or null when it is not one.
+ *
+ * @param {number|string} value Raw value from the catalogue.
+ * @returns {number|null}
+ */
 function validatedCreditValue(value) {
     if (typeof value === 'number') {
         return Number.isSafeInteger(value) && value >= 0 ? value : null;
@@ -499,11 +520,23 @@ function validatedCreditValue(value) {
     return null;
 }
 
+/**
+ * Whether the item is unlocked with credits and has a known price above zero.
+ *
+ * @param {Object} item Spotlight item.
+ * @returns {boolean}
+ */
 function hasKnownPaidCreditPrice(item) {
     const credits = item ? validatedCreditValue(item.credits) : null;
     return !!item && item.acquisitionMode === 'credit-unlock' && credits !== null && credits > 0;
 }
 
+/**
+ * A USD price rounded to cents, or null when it is not a valid non-negative number.
+ *
+ * @param {number|string} value Raw value from the catalogue.
+ * @returns {number|null}
+ */
 function validatedUsdValue(value) {
     if ((typeof value !== 'number' && typeof value !== 'string') || String(value).trim() === '') {
         return null;
@@ -891,6 +924,8 @@ function cleanRelease(value) {
  * @param {Object|null} sp Controller returned by init().
  * @param {Object} map The feed's plugins, keyed by component.
  */
+// One-pass renderer with many optional fields; split it in a later refactor, not in a release fix.
+// eslint-disable-next-line complexity
 export const live = (sp, map) => {
     if (!sp || !map) {
         return;

@@ -1,19 +1,25 @@
 <?php
-/**
- * @copyright 2026 LMS Labs
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
  * Generate and approve a privacy-minimised guardian progress summary.
  *
- * @package block_aiplugin_nav
+ * @package    block_aiplugin_nav
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(__DIR__ . '/../../config.php');
@@ -27,8 +33,10 @@ require_capability('moodle/course:manageactivities', $context);
 
 $guardian = $DB->get_record('block_aiplugin_nav_guardian', ['id' => $link->guardianid], '*', MUST_EXIST);
 $student = $DB->get_record('user', ['id' => $link->studentid, 'deleted' => 0, 'suspended' => 0], '*', MUST_EXIST);
-if ($link->status !== 'active' || empty($link->consentedat) || empty($link->confirmedat)
-    || !is_enrolled($context, $student, '', true)) {
+if (
+    $link->status !== 'active' || empty($link->consentedat) || empty($link->confirmedat)
+    || !is_enrolled($context, $student, '', true)
+) {
     throw new moodle_exception('guardian_summary_requires_confirmation', 'block_aiplugin_nav');
 }
 
@@ -53,9 +61,8 @@ $notice = '';
 
 if ($action !== '') {
     require_sesskey();
-    if (!$cansummarize) {
-        // Leave the page read-only when there is no measurable progress.
-    } else if ($action === 'generate') {
+    // Without measurable progress the page stays read-only, so no action runs.
+    if ($cansummarize && $action === 'generate') {
         try {
             $draft = \block_aiplugin_nav\local\course_report\guardian_reports::generate_summary(
                 $course,
@@ -65,7 +72,7 @@ if ($action !== '') {
             $draft = '';
             $notice = get_string('guardian_summary_unavailable', 'block_aiplugin_nav');
         }
-    } else if ($action === 'save') {
+    } else if ($cansummarize && $action === 'save') {
         $draft = trim(required_param('summary', PARAM_TEXT));
         if ($draft === '' || core_text::strlen($draft) > 900) {
             throw new invalid_parameter_exception('Enter a parent summary of 1 to 900 characters.');
@@ -76,8 +83,12 @@ if ($action !== '') {
         $link->summaryupdatedat = time();
         $link->timemodified = time();
         $DB->update_record('block_aiplugin_nav_guardlink', $link);
-        redirect($returnurl, get_string('guardian_summary_saved', 'block_aiplugin_nav'),
-            null, \core\output\notification::NOTIFY_SUCCESS);
+        redirect(
+            $returnurl,
+            get_string('guardian_summary_saved', 'block_aiplugin_nav'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
     } else if ($action === 'clear') {
         $link->weeklysummary = null;
         $link->summaryhash = null;
@@ -85,8 +96,12 @@ if ($action !== '') {
         $link->summaryupdatedat = 0;
         $link->timemodified = time();
         $DB->update_record('block_aiplugin_nav_guardlink', $link);
-        redirect($returnurl, get_string('guardian_summary_cleared', 'block_aiplugin_nav'),
-            null, \core\output\notification::NOTIFY_SUCCESS);
+        redirect(
+            $returnurl,
+            get_string('guardian_summary_cleared', 'block_aiplugin_nav'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
     } else {
         throw new invalid_parameter_exception('Invalid parent-summary action.');
     }

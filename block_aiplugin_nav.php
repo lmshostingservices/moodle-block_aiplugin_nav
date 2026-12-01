@@ -31,10 +31,21 @@
  * @copyright  2025 Essay Grader AI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
+defined('MOODLE_INTERNAL') || die();
+
 require_once(__DIR__ . '/classes/local/ai_tools_registry_trait.php');
 
+/**
+ * The AI Dashboard Quick Links block class.
+ *
+ * @package    block_aiplugin_nav
+ * @copyright  2025 Essay Grader AI
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class block_aiplugin_nav extends block_base {
     use block_aiplugin_nav_ai_tools_registry_trait;
+
     /**
      * Initialize the block.
      */

@@ -486,7 +486,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .ainav2 {
+    html:not([data-bs-theme]) .ainav2 {
         --ground: #0b0e11;
         --surface: #151a20;
         --surface-2: #1c222a;
@@ -513,7 +513,8 @@
 }
 /* Explicit override hook: a Moodle theme's own dark-mode class wins over
    both the light default and the OS media query above. */
-.ainav2.ainav2-dark {
+.ainav2.ainav2-dark,
+html[data-bs-theme="dark"] .ainav2 {
     --ground: #0b0e11;
     --surface: #151a20;
     --surface-2: #1c222a;
@@ -573,37 +574,37 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .ainav2 .ainav2-mark,
-    .ainav2 .ainav2-ico,
-    .ainav2 .ainav2-sico,
-    .ainav2 .ainav2-tico,
-    .ainav2 .ainav2-aico,
-    .ainav2 .ainav2-chip[aria-pressed="true"],
-    .ainav2 .ainav2-bulk:hover,
-    .ainav2 .ainav2-rowact,
-    .ainav2 .ainav2-rowact:hover,
-    .ainav2 .ainav2-rowact:focus,
-    .ainav2 .ainav2-rowact:active,
-    .ainav2 .ainav2-get,
-    .ainav2 .ainav2-get:hover,
-    .ainav2 .ainav2-get:focus,
-    .ainav2 .ainav2-get:active,
-    .ainav2 .ainav2-savebtn:hover,
-    .ainav2 .ainav2-docs:hover,
-    .ainav2 .ainav2-btn.ainav2-primary,
-    .ainav2 .ainav2-btn.ainav2-primary:hover,
-    .ainav2 .ainav2-btn.ainav2-primary:focus,
-    .ainav2 .ainav2-btn.ainav2-primary:active,
-    .ainav2 .ainav2-ibtn[aria-pressed="true"],
-    .ainav2 .ainav2-ibtn[aria-pressed="true"]:hover,
-    .ainav2 .ainav2-ibtn[aria-pressed="true"]:focus,
-    .ainav2 .ainav2-ibtn[aria-pressed="true"]:active {
+    html:not([data-bs-theme]) .ainav2 .ainav2-mark,
+    html:not([data-bs-theme]) .ainav2 .ainav2-ico,
+    html:not([data-bs-theme]) .ainav2 .ainav2-sico,
+    html:not([data-bs-theme]) .ainav2 .ainav2-tico,
+    html:not([data-bs-theme]) .ainav2 .ainav2-aico,
+    html:not([data-bs-theme]) .ainav2 .ainav2-chip[aria-pressed="true"],
+    html:not([data-bs-theme]) .ainav2 .ainav2-bulk:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-rowact,
+    html:not([data-bs-theme]) .ainav2 .ainav2-rowact:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-rowact:focus,
+    html:not([data-bs-theme]) .ainav2 .ainav2-rowact:active,
+    html:not([data-bs-theme]) .ainav2 .ainav2-get,
+    html:not([data-bs-theme]) .ainav2 .ainav2-get:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-get:focus,
+    html:not([data-bs-theme]) .ainav2 .ainav2-get:active,
+    html:not([data-bs-theme]) .ainav2 .ainav2-savebtn:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-docs:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-btn.ainav2-primary,
+    html:not([data-bs-theme]) .ainav2 .ainav2-btn.ainav2-primary:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-btn.ainav2-primary:focus,
+    html:not([data-bs-theme]) .ainav2 .ainav2-btn.ainav2-primary:active,
+    html:not([data-bs-theme]) .ainav2 .ainav2-ibtn[aria-pressed="true"],
+    html:not([data-bs-theme]) .ainav2 .ainav2-ibtn[aria-pressed="true"]:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-ibtn[aria-pressed="true"]:focus,
+    html:not([data-bs-theme]) .ainav2 .ainav2-ibtn[aria-pressed="true"]:active {
         color: #04201d;
     }
-    .ainav2 .ainav2-alert .ainav2-act,
-    .ainav2 .ainav2-alert .ainav2-act:hover,
-    .ainav2 .ainav2-alert .ainav2-act:focus,
-    .ainav2 .ainav2-alert .ainav2-act:active {
+    html:not([data-bs-theme]) .ainav2 .ainav2-alert .ainav2-act,
+    html:not([data-bs-theme]) .ainav2 .ainav2-alert .ainav2-act:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-alert .ainav2-act:focus,
+    html:not([data-bs-theme]) .ainav2 .ainav2-alert .ainav2-act:active {
         color: #0b0e11;
     }
 }
@@ -631,13 +632,42 @@
 .ainav2.ainav2-dark .ainav2-ibtn[aria-pressed="true"],
 .ainav2.ainav2-dark .ainav2-ibtn[aria-pressed="true"]:hover,
 .ainav2.ainav2-dark .ainav2-ibtn[aria-pressed="true"]:focus,
-.ainav2.ainav2-dark .ainav2-ibtn[aria-pressed="true"]:active {
+.ainav2.ainav2-dark .ainav2-ibtn[aria-pressed="true"]:active,
+html[data-bs-theme="dark"] .ainav2 .ainav2-mark,
+html[data-bs-theme="dark"] .ainav2 .ainav2-ico,
+html[data-bs-theme="dark"] .ainav2 .ainav2-sico,
+html[data-bs-theme="dark"] .ainav2 .ainav2-tico,
+html[data-bs-theme="dark"] .ainav2 .ainav2-aico,
+html[data-bs-theme="dark"] .ainav2 .ainav2-chip[aria-pressed="true"],
+html[data-bs-theme="dark"] .ainav2 .ainav2-bulk:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-rowact,
+html[data-bs-theme="dark"] .ainav2 .ainav2-rowact:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-rowact:focus,
+html[data-bs-theme="dark"] .ainav2 .ainav2-rowact:active,
+html[data-bs-theme="dark"] .ainav2 .ainav2-get,
+html[data-bs-theme="dark"] .ainav2 .ainav2-get:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-get:focus,
+html[data-bs-theme="dark"] .ainav2 .ainav2-get:active,
+html[data-bs-theme="dark"] .ainav2 .ainav2-savebtn:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-docs:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-btn.ainav2-primary,
+html[data-bs-theme="dark"] .ainav2 .ainav2-btn.ainav2-primary:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-btn.ainav2-primary:focus,
+html[data-bs-theme="dark"] .ainav2 .ainav2-btn.ainav2-primary:active,
+html[data-bs-theme="dark"] .ainav2 .ainav2-ibtn[aria-pressed="true"],
+html[data-bs-theme="dark"] .ainav2 .ainav2-ibtn[aria-pressed="true"]:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-ibtn[aria-pressed="true"]:focus,
+html[data-bs-theme="dark"] .ainav2 .ainav2-ibtn[aria-pressed="true"]:active {
     color: #04201d;
 }
 .ainav2.ainav2-dark .ainav2-alert .ainav2-act,
 .ainav2.ainav2-dark .ainav2-alert .ainav2-act:hover,
 .ainav2.ainav2-dark .ainav2-alert .ainav2-act:focus,
-.ainav2.ainav2-dark .ainav2-alert .ainav2-act:active {
+.ainav2.ainav2-dark .ainav2-alert .ainav2-act:active,
+html[data-bs-theme="dark"] .ainav2 .ainav2-alert .ainav2-act,
+html[data-bs-theme="dark"] .ainav2 .ainav2-alert .ainav2-act:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-alert .ainav2-act:focus,
+html[data-bs-theme="dark"] .ainav2 .ainav2-alert .ainav2-act:active {
     color: #0b0e11;
 }
 
@@ -855,6 +885,8 @@
     border-radius: 50%;
     background: var(--sig);
     flex: none;
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--sig) 18%, transparent);
 }
 .ainav2 .ainav2-creditbox.ainav2-low .ainav2-lamp {
@@ -864,10 +896,14 @@
 @keyframes ainav2-pulse {
     0%,
     100% {
+        /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+        /* stylelint-disable-next-line csstree/validator */
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--sig) 18%, transparent);
         opacity: 1;
     }
     50% {
+        /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+        /* stylelint-disable-next-line csstree/validator */
         box-shadow: 0 0 0 7px color-mix(in srgb, var(--sig) 6%, transparent);
         opacity: .55;
     }
@@ -1400,6 +1436,8 @@
     cursor: pointer;
 }
 .ainav2 .ainav2-update-tablewrap {
+    /* min() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     max-height: min(54vh, 360px);
     overflow: auto;
 }
@@ -1446,6 +1484,7 @@
 .ainav2 .ainav2-update-error {
     color: var(--warn);
 }
+
 @media (max-width: 520px) {
     .ainav2 .ainav2-update-table {
         min-width: 0;
@@ -1468,6 +1507,7 @@
         padding: 11px;
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .ainav2 .ainav2-update-popover {
         transition: none;
@@ -1548,6 +1588,8 @@
     border-radius: 50%;
     background: var(--sc);
     flex: none;
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc) 20%, transparent);
 }
 
@@ -2147,6 +2189,8 @@
 
 .ainav2 .ainav2-plist {
     padding: 12px 18px 18px;
+    /* min() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     max-height: min(62vh, 720px);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -2205,13 +2249,14 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .ainav2 .ainav2-ptype {
+    html:not([data-bs-theme]) .ainav2 .ainav2-ptype {
         background: color-mix(in srgb, var(--pc) 24%, var(--surface));
         color: color-mix(in srgb, var(--pc) 42%, white);
         border-color: color-mix(in srgb, var(--pc) 45%, transparent);
     }
 }
-.ainav2.ainav2-dark .ainav2-ptype {
+.ainav2.ainav2-dark .ainav2-ptype,
+html[data-bs-theme="dark"] .ainav2 .ainav2-ptype {
     background: color-mix(in srgb, var(--pc) 24%, var(--surface));
     color: color-mix(in srgb, var(--pc) 42%, white);
     border-color: color-mix(in srgb, var(--pc) 45%, transparent);
@@ -2876,13 +2921,14 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .ainav2 .ainav2-partner {
+    html:not([data-bs-theme]) .ainav2 .ainav2-partner {
         background: #fff;
         border-radius: 5px;
         padding: 2px 4px;
     }
 }
-.ainav2.ainav2-dark .ainav2-partner {
+.ainav2.ainav2-dark .ainav2-partner,
+html[data-bs-theme="dark"] .ainav2 .ainav2-partner {
     background: #fff;
     border-radius: 5px;
     padding: 2px 4px;
@@ -3055,17 +3101,19 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .ainav2 .ainav2-helpcard {
+    html:not([data-bs-theme]) .ainav2 .ainav2-helpcard {
         --pro: #e9b23c;
     }
-    .ainav2 .ainav2-helpcard.ainav2-show {
+    html:not([data-bs-theme]) .ainav2 .ainav2-helpcard.ainav2-show {
         box-shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 12px 24px -10px rgba(0, 0, 0, .7), 0 34px 64px -28px rgba(0, 0, 0, 1);
     }
 }
-.ainav2.ainav2-dark .ainav2-helpcard {
+.ainav2.ainav2-dark .ainav2-helpcard,
+html[data-bs-theme="dark"] .ainav2 .ainav2-helpcard {
     --pro: #e9b23c;
 }
-.ainav2.ainav2-dark .ainav2-helpcard.ainav2-show {
+.ainav2.ainav2-dark .ainav2-helpcard.ainav2-show,
+html[data-bs-theme="dark"] .ainav2 .ainav2-helpcard.ainav2-show {
     box-shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 12px 24px -10px rgba(0, 0, 0, .7), 0 34px 64px -28px rgba(0, 0, 0, 1);
 }
 .ainav2 .ainav2-helpcard h4 {
@@ -5359,6 +5407,7 @@
 .cr-actions {
     margin: .5rem 0 1rem;
 }
+
 @media (max-width: 991px) {
     .cr-tiles {
         grid-template-columns: repeat(2, 1fr);
@@ -5525,6 +5574,7 @@
     gap: .45rem;
     align-items: flex-start;
 }
+
 @media (max-width: 991px) {
     .crq-body {
         grid-template-columns: 1fr;
@@ -5568,6 +5618,8 @@
     text-align: left;
     color: #fff;
     background: linear-gradient(135deg, var(--fxg1), var(--fxg2));
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     box-shadow: 0 1px 2px rgba(18, 22, 27, .12), 0 8px 20px -10px color-mix(in srgb, var(--fxg2) 70%, transparent);
     overflow: hidden;
     isolation: isolate;
@@ -5582,6 +5634,7 @@
     transform: translateX(-110%);
     animation: ainav2-fxshine 5.5s ease-in-out 1.2s infinite;
 }
+
 @keyframes ainav2-fxshine {
     0%,
     70% {
@@ -5599,9 +5652,13 @@
 }
 .ainav2 .ainav2-fxbtn:hover {
     transform: translateY(-1px);
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     box-shadow: 0 1px 2px rgba(18, 22, 27, .14), 0 12px 26px -10px color-mix(in srgb, var(--fxg2) 80%, transparent);
 }
 .ainav2 .ainav2-fxbtn:focus-visible {
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     outline: 3px solid color-mix(in srgb, var(--fxg2) 45%, transparent);
     outline-offset: 2px;
 }
@@ -5653,6 +5710,7 @@
         display: none;
     }
 }
+
 @media (max-width: 1180px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder {
         flex-direction: column;
@@ -5671,11 +5729,13 @@
         height: 30px;
     }
 }
+
 @media (max-width: 860px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder {
         flex-direction: row;
     }
 }
+
 @media (max-width: 520px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder {
         flex-direction: column;
@@ -5767,6 +5827,8 @@ html.ainav2-fx-lock body {
     border-radius: 14px;
     color: #fff;
     background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, #7c3aed));
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     box-shadow: 0 10px 24px -12px color-mix(in srgb, #7c3aed 80%, transparent);
 }
 .ainav2 .ainav2-fx-orb .ainav2-fx-ic {
@@ -5784,6 +5846,8 @@ html.ainav2-fx-lock body {
 .ainav2 .ainav2-fx-brand h2 {
     margin: 2px 0 0;
     font-family: Archivo, sans-serif;
+    /* clamp() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     font-size: clamp(21px, 2.6vw, 28px);
     font-weight: 700;
     letter-spacing: -.02em;
@@ -5810,10 +5874,10 @@ html.ainav2-fx-lock body {
 }
 .ainav2 .ainav2-fx-chan:hover {
     color: #c4302b;
-    border-color: color-mix(in srgb, #ff0000 35%, var(--line));
+    border-color: color-mix(in srgb, #f00 35%, var(--line));
 }
 .ainav2 .ainav2-fx-chan .ainav2-fx-ic {
-    color: #ff0000;
+    color: #f00;
 }
 .ainav2 .ainav2-fx-x {
     display: grid;
@@ -5925,6 +5989,7 @@ html.ainav2-fx-lock body {
     background: #e11d48;
     animation: ainav2-fxpulse 1.4s ease-out infinite;
 }
+
 @keyframes ainav2-fxpulse {
     0% {
         box-shadow: 0 0 0 0 rgba(225, 29, 72, .45);
@@ -5948,6 +6013,8 @@ html.ainav2-fx-lock body {
     font-weight: 700;
     color: #fff;
     background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, #7c3aed));
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     box-shadow: 0 10px 24px -12px color-mix(in srgb, #7c3aed 80%, transparent);
     transition: transform .15s ease, filter .15s ease;
 }
@@ -5965,6 +6032,8 @@ html.ainav2-fx-lock body {
     cursor: progress;
 }
 .ainav2 .ainav2-fx-go:focus-visible {
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
     outline-offset: 2px;
 }
@@ -6012,6 +6081,7 @@ html.ainav2-fx-lock body {
 .ainav2 .ainav2-fx-wave i:nth-child(5) {
     animation-delay: .48s;
 }
+
 @keyframes ainav2-fxwave {
     0%,
     100% {
@@ -6077,7 +6147,8 @@ html.ainav2-fx-lock body {
     background: var(--accent);
     color: #fff;
 }
-.ainav2.ainav2-dark .ainav2-fx-topic[aria-pressed="true"] {
+.ainav2.ainav2-dark .ainav2-fx-topic[aria-pressed="true"],
+html[data-bs-theme="dark"] .ainav2 .ainav2-fx-topic[aria-pressed="true"] {
     color: #0b0e11;
 }
 .ainav2 .ainav2-fx-ex:focus-visible,
@@ -6161,6 +6232,7 @@ html.ainav2-fx-lock body {
     border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
     background: var(--accent-soft);
 }
+
 @keyframes ainav2-fxspin {
     to {
         transform: rotate(360deg);
@@ -6176,8 +6248,12 @@ html.ainav2-fx-lock body {
     font-size: 15px;
     color: var(--ink);
     border: 1px solid color-mix(in srgb, #7c3aed 25%, var(--line));
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--surface)),
-        color-mix(in srgb, #7c3aed 7%, var(--surface)));
+    background:
+        linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--accent) 8%, var(--surface)),
+            color-mix(in srgb, #7c3aed 7%, var(--surface))
+        );
 }
 .ainav2 .ainav2-fx-summary[hidden],
 .ainav2 .ainav2-fx-notice[hidden] {
@@ -6232,12 +6308,17 @@ html.ainav2-fx-lock body {
 }
 .ainav2 .ainav2-fx-card.ainav2-fx-top1 {
     border-color: color-mix(in srgb, var(--fa) 45%, var(--line));
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--fa) 14%, transparent), var(--e3);
 }
 .ainav2 .ainav2-fx-cards.ainav2-fx-swap .ainav2-fx-card {
     animation: ainav2-fxrise .42s cubic-bezier(.2, .8, .2, 1) both;
+    /* A per-card stagger step, not a duration. */
+    /* stylelint-disable-next-line time-min-milliseconds */
     animation-delay: calc(var(--i, 0) * 70ms);
 }
+
 @keyframes ainav2-fxrise {
     from {
         opacity: 0;
@@ -6282,6 +6363,8 @@ html.ainav2-fx-lock body {
     transform: scale(1.02);
 }
 .ainav2 .ainav2-fx-shotbtn:focus-visible {
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     outline: 3px solid color-mix(in srgb, var(--fa) 45%, transparent);
     outline-offset: -6px;
 }
@@ -6517,6 +6600,8 @@ html.ainav2-fx-lock body {
     transform: translateY(-1px);
 }
 .ainav2 .ainav2-fx-btn:focus-visible {
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
     outline: 3px solid color-mix(in srgb, var(--fa) 35%, transparent);
     outline-offset: 1px;
 }
@@ -6531,7 +6616,7 @@ html.ainav2-fx-lock body {
     filter: brightness(1.06);
 }
 .ainav2 .ainav2-fx-btn.ainav2-fx-yt .ainav2-fx-ic {
-    color: #ff0000;
+    color: #f00;
 }
 .ainav2 .ainav2-fx-note {
     margin: 2px 0 0;
@@ -6576,6 +6661,7 @@ html.ainav2-fx-lock body {
 .ainav2 .ainav2-fx-skel b:nth-child(4) {
     width: 75%;
 }
+
 @keyframes ainav2-fxskel {
     to {
         background-position: -200% 0;
@@ -6644,6 +6730,7 @@ html.ainav2-fx-lock body {
         padding-top: 0;
     }
 }
+
 @media (max-width: 640px) {
     .ainav2 .ainav2-fx {
         padding: 0;
@@ -6729,12 +6816,14 @@ html.ainav2-fx-lock body {
 .ainav2 .ainav2-ytbtn:focus {
     color: var(--ink);
     text-decoration: none;
-    border-color: color-mix(in srgb, #ff0000 40%, var(--line));
+    border-color: color-mix(in srgb, #f00 40%, var(--line));
     transform: translateY(-1px);
     box-shadow: 0 8px 18px -10px rgba(255, 0, 0, .45);
 }
 .ainav2 .ainav2-ytbtn:focus-visible {
-    outline: 3px solid color-mix(in srgb, #ff0000 30%, transparent);
+    /* color-mix() is valid CSS; the bundled validator grammar predates it. */
+    /* stylelint-disable-next-line csstree/validator */
+    outline: 3px solid color-mix(in srgb, #f00 30%, transparent);
     outline-offset: 2px;
 }
 .ainav2 .ainav2-ytbtn-ic svg {
@@ -6757,6 +6846,7 @@ html.ainav2-fx-lock body {
 .ainav2 .ainav2-headtools.ainav2-hasfinder > .ainav2-searchwrap {
     flex-basis: 40%;
 }
+
 @media (max-width: 1180px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder .ainav2-ytbtn {
         width: auto;
@@ -6769,6 +6859,7 @@ html.ainav2-fx-lock body {
         gap: 6px;
     }
 }
+
 @media (max-width: 860px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder .ainav2-ytbtn {
         width: 96px;
@@ -6790,6 +6881,7 @@ html.ainav2-fx-lock body {
     min-height: 58px;
     height: 58px;
 }
+
 @media (max-width: 1180px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder {
         align-items: stretch;
@@ -6825,6 +6917,7 @@ html.ainav2-fx-lock body {
 .ainav2 .ainav2-topup {
     white-space: nowrap;
 }
+
 @media (max-width: 1180px) {
     .ainav2 .ainav2-bhead {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -6837,6 +6930,7 @@ html.ainav2-fx-lock body {
         align-items: center;
     }
 }
+
 @media (max-width: 860px) {
     .ainav2 .ainav2-bhead {
         grid-template-columns: 1fr;
@@ -6900,7 +6994,7 @@ html.ainav2-fx-lock body {
     text-decoration: none;
 }
 .ainav2 .ainav2-headtools .ainav2-ytbtn:focus-visible {
-    outline: 2px solid #ff0033;
+    outline: 2px solid #f03;
     outline-offset: 2px;
 }
 .ainav2 .ainav2-ytbtn-play {
@@ -6936,6 +7030,7 @@ html.ainav2-fx-lock body {
     color: var(--ink-3);
     white-space: nowrap;
 }
+
 @media (max-width: 1180px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder {
         align-items: stretch;
@@ -6964,6 +7059,7 @@ html.ainav2-fx-lock body {
         flex: 1 1 auto;
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .ainav2 .ainav2-headtools .ainav2-ytbtn,
     .ainav2 .ainav2-ytbtn-play {
@@ -6973,11 +7069,12 @@ html.ainav2-fx-lock body {
         transform: none;
     }
 }
+
 @media (max-width: 1180px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder .ainav2-ytbtn {
         padding: 18px 6px 6px;
     }
-    }
+}
 
 /* Video tutorials tile with live YouTube channel numbers (2.7.4). */
 .ainav2 .ainav2-headtools .ainav2-ytbtn {
@@ -6993,6 +7090,7 @@ html.ainav2-fx-lock body {
     font-variant-numeric: tabular-nums;
     color: var(--ink-3);
 }
+
 @media (max-width: 1180px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder .ainav2-ytbtn {
         width: 112px;
@@ -7033,11 +7131,11 @@ html.ainav2-fx-lock body {
     font-size: 10px;
     font-weight: 700;
     line-height: 1.25;
-    text-wrap: balance;
 }
 .ainav2 .ainav2-headtools .ainav2-ytbtn-play {
     flex: none;
 }
+
 @media (max-width: 1180px) {
     .ainav2 .ainav2-headtools.ainav2-hasfinder .ainav2-ytbtn {
         width: 132px;
@@ -7059,7 +7157,7 @@ html.ainav2-fx-lock body {
     border: 1px solid transparent;
     border-radius: 12px;
     background:
-        linear-gradient(160deg, #ffffff 0%, #f4f6ff 55%, #f5f0ff 100%) padding-box,
+        linear-gradient(160deg, #fff 0%, #f4f6ff 55%, #f5f0ff 100%) padding-box,
         linear-gradient(135deg, rgba(37, 99, 235, .45), rgba(124, 58, 237, .35) 55%, rgba(236, 72, 153, .30)) border-box;
     box-shadow: 0 1px 2px rgba(17, 24, 39, .05), 0 10px 24px -18px rgba(67, 56, 202, .55);
     overflow: hidden;
@@ -7176,14 +7274,347 @@ html.ainav2-fx-lock body {
     outline: 2px solid #4f46e5;
     outline-offset: 2px;
 }
+
 @media (max-width: 860px) {
     .ainav2 .ainav2-scard-tt span {
         display: none;
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .ainav2 .ainav2-scard,
     .ainav2 .ainav2-schips button {
         transition: none;
+    }
+}
+
+
+/* ================================================================== *
+ * Moodle 5.3 (2.7.6)
+ * ================================================================== */
+
+/* Header layout follows the block's own width, not the screen's. Moodle 5.3 gives the
+   dashboard a much narrower content column, so a wide screen no longer means a wide block.
+   The query container is a wrapper around the header only: the Ask AI window, modals and
+   toasts are attached to the block root and stay outside it. */
+.ainav2 .ainav2-bheadq {
+    /* Container queries are valid CSS; the bundled validator grammar predates them. */
+    /* stylelint-disable-next-line csstree/validator */
+    container: ainav2head / inline-size;
+    position: relative;
+    z-index: 3;
+}
+.ainav2 .ainav2-bheadq > .ainav2-bhead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+.ainav2 .ainav2-bheadq .ainav2-headtools,
+.ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-self: stretch;
+    align-items: stretch;
+    gap: 12px;
+    min-width: 0;
+}
+.ainav2 .ainav2-bheadq .ainav2-headtools > .ainav2-scard {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+.ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder .ainav2-ytbtn {
+    flex: none;
+    width: 120px;
+    height: 120px;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 8px 4px;
+    gap: 4px;
+}
+.ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder .ainav2-fxslot {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    height: auto;
+    min-height: 0;
+}
+.ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder .ainav2-fxslot > .ainav2-fxbtn {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    white-space: normal;
+}
+
+/* Medium: logo and credits side by side, the three tools on their own row. */
+/* Container queries are valid CSS; the bundled validator grammar predates them. */
+/* stylelint-disable-next-line csstree/validator */
+@container ainav2head (min-width: 640px) {
+    .ainav2 .ainav2-bheadq > .ainav2-bhead {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .ainav2 .ainav2-bheadq .ainav2-headtools > .ainav2-scard {
+        flex: 1 1 260px;
+    }
+    .ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder .ainav2-ytbtn {
+        width: 132px;
+        height: auto;
+        min-height: 132px;
+    }
+    .ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder .ainav2-fxslot {
+        flex: 0 1 230px;
+    }
+}
+
+/* Wide: one row, every card the same height. */
+/* Container queries are valid CSS; the bundled validator grammar predates them. */
+/* stylelint-disable-next-line csstree/validator */
+@container ainav2head (min-width: 1240px) {
+    .ainav2 .ainav2-bheadq > .ainav2-bhead {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.8fr);
+    }
+    .ainav2 .ainav2-bheadq .ainav2-headtools,
+    .ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder {
+        grid-column: auto;
+        flex-wrap: nowrap;
+    }
+    .ainav2 .ainav2-bheadq .ainav2-headtools > .ainav2-scard {
+        flex: 1 1 auto;
+        min-width: 230px;
+    }
+    .ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder .ainav2-ytbtn {
+        width: auto;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+        padding: 10px 6px;
+    }
+    .ainav2 .ainav2-bheadq .ainav2-headtools.ainav2-hasfinder .ainav2-fxslot {
+        flex: none;
+    }
+}
+
+/* Footer: status and switches on one wrapping line, links to the right. */
+.ainav2 .ainav2-bfoot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    text-align: left;
+    justify-items: initial;
+}
+.ainav2 .ainav2-bfoot .ainav2-fleft {
+    flex: 1 1 auto;
+    gap: 8px 20px;
+}
+.ainav2 .ainav2-bfoot .ainav2-fcentre:empty {
+    display: none;
+}
+.ainav2 .ainav2-bfoot .ainav2-flinks {
+    flex: 0 1 auto;
+    margin-left: auto;
+    justify-content: flex-end;
+}
+
+/* Moodle 5.3 dark mode underlines links in the main region so prose links stand out.
+   The block's cards and buttons are not prose links, so they stay clean; the footer text
+   links keep Moodle's underline. ":not(#ainav2-none)" matches every link and only lifts the
+   selector above Boost's own dark-mode link rule, which uses an ID and five :not() checks. */
+html[data-bs-theme="dark"] #region-main .ainav2 a:not(#ainav2-none),
+html[data-bs-theme="dark"] #page-header .ainav2 a:not(#ainav2-none) {
+    text-decoration: none;
+}
+html[data-bs-theme="dark"] #region-main .ainav2 .ainav2-bfoot a:not(#ainav2-none) {
+    text-decoration: underline;
+}
+
+.ainav2.ainav2-dark .ainav2-logo-panel,
+html[data-bs-theme="dark"] .ainav2 .ainav2-logo-panel {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-logo-panel {
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    }
+}
+.ainav2.ainav2-dark .ainav2-headtools > .ainav2-scard,
+html[data-bs-theme="dark"] .ainav2 .ainav2-headtools > .ainav2-scard {
+    background:
+        linear-gradient(160deg, #18202b 0%, #1a1c33 55%, #221a33 100%) padding-box,
+        linear-gradient(135deg, rgba(96, 165, 250, .55), rgba(167, 139, 250, .45) 55%, rgba(244, 114, 182, .40)) border-box;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 26px -18px rgba(99, 102, 241, .6);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-headtools > .ainav2-scard {
+        background:
+            linear-gradient(160deg, #18202b 0%, #1a1c33 55%, #221a33 100%) padding-box,
+            linear-gradient(135deg, rgba(96, 165, 250, .55), rgba(167, 139, 250, .45) 55%, rgba(244, 114, 182, .40)) border-box;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 26px -18px rgba(99, 102, 241, .6);
+    }
+}
+.ainav2.ainav2-dark .ainav2-scard::before,
+html[data-bs-theme="dark"] .ainav2 .ainav2-scard::before {
+    background: radial-gradient(circle, rgba(167, 139, 250, .18), rgba(167, 139, 250, 0) 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-scard::before {
+        background: radial-gradient(circle, rgba(167, 139, 250, .18), rgba(167, 139, 250, 0) 70%);
+    }
+}
+.ainav2.ainav2-dark .ainav2-scard .ainav2-skbd,
+html[data-bs-theme="dark"] .ainav2 .ainav2-scard .ainav2-skbd {
+    background: #0f141a;
+    border-color: #39414d;
+    color: var(--ink-2);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-scard .ainav2-skbd {
+        background: #0f141a;
+        border-color: #39414d;
+        color: var(--ink-2);
+    }
+}
+.ainav2.ainav2-dark .ainav2-headtools .ainav2-scard .ainav2-searchwrap,
+html[data-bs-theme="dark"] .ainav2 .ainav2-headtools .ainav2-scard .ainav2-searchwrap {
+    background: #0f141a;
+    border-color: rgba(129, 140, 248, .38);
+    box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-headtools .ainav2-scard .ainav2-searchwrap {
+        background: #0f141a;
+        border-color: rgba(129, 140, 248, .38);
+        box-shadow: none;
+    }
+}
+.ainav2.ainav2-dark .ainav2-headtools .ainav2-scard .ainav2-searchwrap:focus-within,
+html[data-bs-theme="dark"] .ainav2 .ainav2-headtools .ainav2-scard .ainav2-searchwrap:focus-within {
+    border-color: #818cf8;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-headtools .ainav2-scard .ainav2-searchwrap:focus-within {
+        border-color: #818cf8;
+    }
+}
+.ainav2.ainav2-dark .ainav2-scard #ainav2-q,
+html[data-bs-theme="dark"] .ainav2 .ainav2-scard #ainav2-q {
+    color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-scard #ainav2-q {
+        color: var(--ink);
+    }
+}
+.ainav2.ainav2-dark .ainav2-scard #ainav2-q::placeholder,
+html[data-bs-theme="dark"] .ainav2 .ainav2-scard #ainav2-q::placeholder {
+    color: #8b93a0;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-scard #ainav2-q::placeholder {
+        color: #8b93a0;
+    }
+}
+.ainav2.ainav2-dark .ainav2-schips button,
+html[data-bs-theme="dark"] .ainav2 .ainav2-schips button {
+    background: rgba(255, 255, 255, .04);
+    border-color: rgba(129, 140, 248, .32);
+    color: #c7d2fe;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-schips button {
+        background: rgba(255, 255, 255, .04);
+        border-color: rgba(129, 140, 248, .32);
+        color: #c7d2fe;
+    }
+}
+.ainav2.ainav2-dark .ainav2-schips button:hover,
+.ainav2.ainav2-dark .ainav2-schips button:focus-visible,
+html[data-bs-theme="dark"] .ainav2 .ainav2-schips button:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-schips button:focus-visible {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-schips button:hover,
+    html:not([data-bs-theme]) .ainav2 .ainav2-schips button:focus-visible {
+        background: #6366f1;
+        border-color: #6366f1;
+        color: #fff;
+    }
+}
+.ainav2.ainav2-dark .ainav2-headtools .ainav2-ytbtn,
+html[data-bs-theme="dark"] .ainav2 .ainav2-headtools .ainav2-ytbtn {
+    border-color: rgba(255, 99, 120, .30);
+    background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 0, 51, .20), rgba(255, 0, 51, 0) 60%),
+        linear-gradient(180deg, #1f1719, #181315);
+    color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-headtools .ainav2-ytbtn {
+        border-color: rgba(255, 99, 120, .30);
+        background:
+            radial-gradient(120% 90% at 50% 0%, rgba(255, 0, 51, .20), rgba(255, 0, 51, 0) 60%),
+            linear-gradient(180deg, #1f1719, #181315);
+        color: var(--ink);
+    }
+}
+.ainav2.ainav2-dark .ainav2-headtools .ainav2-ytbtn:hover,
+html[data-bs-theme="dark"] .ainav2 .ainav2-headtools .ainav2-ytbtn:hover {
+    border-color: #ff6b81;
+    color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-headtools .ainav2-ytbtn:hover {
+        border-color: #ff6b81;
+        color: var(--ink);
+    }
+}
+.ainav2.ainav2-dark .ainav2-ytbtn-pl,
+html[data-bs-theme="dark"] .ainav2 .ainav2-ytbtn-pl {
+    background: rgba(255, 77, 109, .16);
+    color: #ff9aac;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-ytbtn-pl {
+        background: rgba(255, 77, 109, .16);
+        color: #ff9aac;
+    }
+}
+
+/* Ask AI keeps a deep gradient in dark mode: the lightened dark-mode accent is too pale behind white text. */
+.ainav2.ainav2-dark .ainav2-fxbtn,
+html[data-bs-theme="dark"] .ainav2 .ainav2-fxbtn {
+    --fxg1: color-mix(in srgb, var(--primary, #0e6e68) 82%, #0b0e11);
+    --fxg2: color-mix(in srgb, var(--primary, #0e6e68) 40%, #6d28d9);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-fxbtn {
+        --fxg1: color-mix(in srgb, var(--primary, #0e6e68) 82%, #0b0e11);
+        --fxg2: color-mix(in srgb, var(--primary, #0e6e68) 40%, #6d28d9);
     }
 }

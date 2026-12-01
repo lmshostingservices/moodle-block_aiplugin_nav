@@ -167,8 +167,10 @@ class spotlight {
             // A missing or testing local row is still an approved docs-only preview.
             // It is not an install/unlock authority.
             $release = $versions[$component] ?? null;
-            if ($feed !== null && (!is_array($entry) || ($entry['status'] ?? '') !== 'ready'
-                    || ($entry['hidden'] ?? true) !== false)) {
+            if (
+                $feed !== null && (!is_array($entry) || ($entry['status'] ?? '') !== 'ready'
+                    || ($entry['hidden'] ?? true) !== false)
+            ) {
                 continue;
             }
             $item = self::item($entry, $row, $output, $release);
@@ -271,13 +273,17 @@ class spotlight {
                 continue;
             }
             $component = (string) ($entry['component'] ?? '');
-            if ($component === '' || clean_param($component, PARAM_COMPONENT) !== $component ||
+            if (
+                $component === '' || clean_param($component, PARAM_COMPONENT) !== $component ||
                     in_array($component, \block_aiplugin_nav_payload::UNAPPROVED_COMPONENTS, true) ||
-                    !in_array((string) ($entry['category'] ?? ''), self::CATEGORIES, true)) {
+                    !in_array((string) ($entry['category'] ?? ''), self::CATEGORIES, true)
+            ) {
                 continue;
             }
-            if ($feed !== null && (($entry['spotlightEligible'] ?? false) !== true ||
-                    ($entry['status'] ?? '') !== 'ready' || ($entry['hidden'] ?? true) !== false)) {
+            if (
+                $feed !== null && (($entry['spotlightEligible'] ?? false) !== true ||
+                    ($entry['status'] ?? '') !== 'ready' || ($entry['hidden'] ?? true) !== false)
+            ) {
                 continue;
             }
             $out[$component] = $entry;
@@ -360,8 +366,10 @@ class spotlight {
     private static function item(array $entry, ?array $row, \renderer_base $output, ?array $release): ?array {
         $component = clean_param($entry['component'] ?? '', PARAM_COMPONENT);
         $category = (string) ($entry['category'] ?? '');
-        if ($component === '' || $component !== ($entry['component'] ?? '') ||
-                !in_array($category, self::CATEGORIES, true)) {
+        if (
+            $component === '' || $component !== ($entry['component'] ?? '') ||
+                !in_array($category, self::CATEGORIES, true)
+        ) {
             return null;
         }
         $pending = $row === null || ($row['status'] ?? '') !== 'ready'

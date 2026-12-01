@@ -2,6 +2,23 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.9] - 2026-12-01
+
+Follows 2.7.8. Brings in the Moodle 5.3 fixes and the credentials change that were built after 2.7.5 but never reached a release (they were numbered 2.7.6 and 2.7.7 locally; those numbers went to catalogue refreshes). Checked on Moodle 5.3.1 (Boost, light and dark) and Moodle 4.5, at 1920, 1366, 900 and 390 px.
+
+### Fixed
+- Moodle 5.3 gives the dashboard a narrower content column, so on wide screens the header laid itself out for a wide block and pushed the video tile and Ask AI out of view. The header now follows the block's own width: one row when there is room, logo and credits above the tools at medium widths, and a stacked layout on phones.
+- On phones the Ask AI button was off-screen (also affected Moodle 4.5 since 2.7.4). Search now takes the full width with the video tile and Ask AI side by side below it.
+- Dark mode follows Moodle 5.3's own colour mode (Light, Dark or Auto in the user menu) instead of the device setting. On Moodle versions without colour modes it still follows the device setting.
+- Dark mode: the Search everything card and the video tile now have dark versions (the search title was white on white), and Ask AI keeps a deep gradient so its white text stays readable.
+- Dark mode: the official LMS Labs logo sits on a white plate so the navy lettering stays visible.
+- Dark mode: Moodle 5.3 underlines links in the main region; the block's cards and buttons are no longer underlined. The footer text links keep Moodle's underline.
+- Footer: status and switches sit on one wrapping line with the links on the right, instead of stacking unevenly in narrow columns.
+- Moodle 5.x showed a deprecation notice ("external_api has been renamed") on every dashboard with the block when developer debugging was on. The block's web services now use Moodle's `core_external` classes where they exist (Moodle 4.2+) and the old names only on 4.0 and 4.1.
+
+### Security
+- The credits balance check sends the Site ID and API key in request headers (`X-Site-Id`, `X-Api-Key`) instead of the URL, so the key no longer appears in web server or proxy access logs. If the LMS Labs server answers "siteId and apiKey required" (it doesn't read the headers yet), the block repeats that one request the old way so balances keep working; once the server reads the headers, the key is never sent in a URL. Plugin unlocks and course reports already sent the key in the request body.
+
 ## [2.7.8] - 2026-11-30
 
 ### Changed

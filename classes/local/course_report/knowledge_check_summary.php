@@ -23,8 +23,6 @@
 
 namespace block_aiplugin_nav\local\course_report;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Latest completed AI Knowledge Check scores for each learner in a course.
  *

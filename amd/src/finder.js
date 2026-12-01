@@ -449,8 +449,12 @@ define(['core/ajax'], function(Ajax) {
             autosize();
         };
         rec.onerror = function(ev) {
-            var msg = ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? S.mic_denied :
-                (ev.error === 'aborted' ? '' : S.mic_error);
+            var msg = S.mic_error;
+            if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+                msg = S.mic_denied;
+            } else if (ev.error === 'aborted') {
+                msg = '';
+            }
             setListening(false, msg);
         };
         rec.onend = function() {
@@ -780,6 +784,8 @@ define(['core/ajax'], function(Ajax) {
      * @param {boolean} fromAi
      * @return {string}
      */
+    // One-pass renderer with many optional fields; split it in a later refactor, not in a release fix.
+    // eslint-disable-next-line complexity
     function card(it, i, fromAi) {
         var a1 = /^#[0-9a-f]{6}$/i.test(it.accent) ? it.accent : '#3b82f6';
         var a2 = /^#[0-9a-f]{6}$/i.test(it.accent2) ? it.accent2 : '#8b5cf6';

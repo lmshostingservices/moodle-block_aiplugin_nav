@@ -24,16 +24,12 @@
 
 namespace block_aiplugin_nav\external;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
-
 use block_aiplugin_nav\local\plugin_finder;
-use external_api;
-use external_function_parameters;
-use external_multiple_structure;
-use external_single_structure;
-use external_value;
+use block_aiplugin_nav\external\compat\api as external_api;
+use block_aiplugin_nav\external\compat\function_parameters as external_function_parameters;
+use block_aiplugin_nav\external\compat\multiple_structure as external_multiple_structure;
+use block_aiplugin_nav\external\compat\single_structure as external_single_structure;
+use block_aiplugin_nav\external\compat\value as external_value;
 
 /**
  * Recommend LMS Labs plugins for a described need.

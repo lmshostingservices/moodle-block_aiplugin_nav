@@ -24,8 +24,6 @@
 
 namespace block_aiplugin_nav\local\course_report;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Teacher and learner progress from Moodle's native activity completion records.
  *
@@ -111,8 +109,10 @@ final class progress {
                 continue;
             }
             $sectionname = trim((string)$activity->sectionname);
-            if (!preg_match('/^Lesson\s+\d+\b/i', $sectionname)
-                    && !isset($builtsections[(int)$cmdata->section])) {
+            if (
+                !preg_match('/^Lesson\s+\d+\b/i', $sectionname)
+                    && !isset($builtsections[(int)$cmdata->section])
+            ) {
                 continue;
             }
             if (!isset($lessons[(int)$activity->sectionnumber])) {

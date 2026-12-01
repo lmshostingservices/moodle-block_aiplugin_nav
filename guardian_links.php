@@ -1,19 +1,25 @@
 <?php
-/**
- * @copyright 2026 LMS Labs
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
  * Manage course guardian contacts, consent and weekly report preferences.
  *
- * @package block_aiplugin_nav
+ * @package    block_aiplugin_nav
+ * @copyright  2026 LMS Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(__DIR__ . '/../../config.php');
@@ -149,8 +155,12 @@ if ($action !== '') {
         }
         $link->timemodified = time();
         $DB->update_record('block_aiplugin_nav_guardlink', $link);
-        redirect($returnurl, get_string('guardian_preference_saved', 'block_aiplugin_nav'),
-            null, \core\output\notification::NOTIFY_SUCCESS);
+        redirect(
+            $returnurl,
+            get_string('guardian_preference_saved', 'block_aiplugin_nav'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
     }
     throw new invalid_parameter_exception('Invalid guardian action.');
 }
@@ -173,10 +183,12 @@ foreach ($progress['students'] as $student) {
     $studentoptions[$student['id']] = $student['name'];
 }
 $form .= html_writer::select($studentoptions, 'studentid', '', false, ['id' => 'studentid', 'class' => 'form-control']);
-foreach (['firstname' => get_string('guardian_firstname', 'block_aiplugin_nav'),
+foreach (
+    ['firstname' => get_string('guardian_firstname', 'block_aiplugin_nav'),
           'lastname' => get_string('guardian_lastname', 'block_aiplugin_nav'),
           'email' => get_string('guardian_email', 'block_aiplugin_nav'),
-          'relationship' => get_string('guardian_relationship', 'block_aiplugin_nav')] as $name => $label) {
+          'relationship' => get_string('guardian_relationship', 'block_aiplugin_nav')] as $name => $label
+) {
     $form .= html_writer::tag('label', $label, ['for' => $name, 'class' => 'mt-2']);
     $form .= html_writer::empty_tag('input', [
         'type' => $name === 'email' ? 'email' : 'text',
@@ -187,12 +199,17 @@ foreach (['firstname' => get_string('guardian_firstname', 'block_aiplugin_nav'),
         'class' => 'form-control',
     ]);
 }
-$form .= html_writer::tag('label',
+$form .= html_writer::tag(
+    'label',
     html_writer::empty_tag('input', ['type' => 'checkbox', 'name' => 'consent', 'value' => 1, 'required' => 'required'])
     . ' ' . s(get_string('guardian_consent_attestation', 'block_aiplugin_nav')),
-    ['class' => 'mt-3']);
-$form .= html_writer::tag('button', get_string('guardian_request_confirmation', 'block_aiplugin_nav'),
-    ['type' => 'submit', 'class' => 'btn btn-primary mt-2']);
+    ['class' => 'mt-3']
+);
+$form .= html_writer::tag(
+    'button',
+    get_string('guardian_request_confirmation', 'block_aiplugin_nav'),
+    ['type' => 'submit', 'class' => 'btn btn-primary mt-2']
+);
 $form .= html_writer::end_tag('form');
 echo $form;
 
