@@ -121,7 +121,7 @@
       "type": "Activity",
       "accent": "#22c55e",
       "accent2": "#0ea5e9",
-      "description": "Generate interactive revision activities from pasted learning content. 8 activity types: ordering, category sorting, column sorting, card selection, matching pairs, flashcards, true/false swipe, and fill in the blank. Scenario-based mode wraps questions in realistic workplace situations with optional country, industry, and worker level context. Mobile-first with tap and drag modes, unlimited attempts, sounds, confetti, and completion tracking. Version 1.13.0 adds teacher review before release, a release guard, an administrator Responsible AI overview with CSV export, learner notices and machine-readable AI markers, a site-wide pause switch, and Moodle Design System interfaces. These features support the EU AI Act duties.",
+      "description": "Generate interactive revision activities from pasted learning content. 8 activity types: ordering, category sorting, column sorting, card selection, matching pairs, flashcards, true/false swipe, and fill in the blank. Scenario-based mode wraps questions in realistic workplace situations with optional country, industry, and worker level context. Version 1.13.0 adds teacher review before release, a release guard, an administrator Responsible AI overview with CSV export, learner notices and machine-readable AI markers, a site-wide pause switch, and Moodle Design System interfaces. These features support the EU AI Act duties.",
       "features": [
         "Eight activity types",
         "Workplace scenario mode",
