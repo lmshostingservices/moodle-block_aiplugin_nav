@@ -2326,34 +2326,6 @@
       "hidden": false
     },
     {
-      "component": "mod_coursekit",
-      "name": "Course Kit",
-      "subtitle": "",
-      "category": "content",
-      "type": "Activity",
-      "accent": "#334155",
-      "accent2": "#64748b",
-      "description": "Create Moodle course lesson drafts as accessible HTML from a teacher's prompt.",
-      "features": [
-        "Course Kit",
-        "mod",
-        "Install: /mod/coursekit/",
-        "Moodle™ 4.5 to 5.3."
-      ],
-      "stat": {
-        "value": "",
-        "label": ""
-      },
-      "docs": "https://lms-labs.com/docs/course-kit",
-      "usage": "",
-      "includes": "",
-      "image": "https://lms-labs.com/spotlight/mod_coursekit.jpg",
-      "spotlightEligible": true,
-      "order": 84,
-      "status": "ready",
-      "hidden": false
-    },
-    {
       "component": "local_sellcourses",
       "name": "Sell Courses for Moodle™",
       "subtitle": "",

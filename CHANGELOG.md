@@ -6,6 +6,10 @@ All notable changes to this plugin will be documented in this file.
 
 ### Added
 - Responsible AI (EU AI Act): in Ask AI, every AI-written sentence and the AI summary now show an "AI-generated" label and carry `data-ai-generated="true"`, so people and software can tell AI text apart (Article 50(2), which applies to systems already on the market from 2 December 2026). Smart match results, which are not AI-written, are unchanged.
+### Changed
+- Course Kit is no longer listed (it has been withdrawn from the LMS Labs store).
+
+### Added (documentation)
 - `docs/eu-ai-act.md`: what uses AI, classification (not high-risk), where requests go (the site's own Moodle AI provider; nothing to LMS Labs, no credits), transparency measures, how to switch AI picks off, provider and deployer roles, known limits and dates.
 
 Nothing to do after upgrading.
