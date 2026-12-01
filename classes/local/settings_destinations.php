@@ -21,6 +21,7 @@
  * @copyright  2026 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace block_aiplugin_nav\local;
 
 /**
