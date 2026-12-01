@@ -7618,3 +7618,30 @@ html[data-bs-theme="dark"] .ainav2 .ainav2-fxbtn {
         --fxg2: color-mix(in srgb, var(--primary, #0e6e68) 40%, #6d28d9);
     }
 }
+
+/* Ask AI: visible label on AI-written text; data-ai-generated marks it for machines (EU AI Act, Art 50(2)). */
+.ainav2 .ainav2-fx-ailabel {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: rgba(124, 58, 237, .12);
+    color: #6d28d9;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: .02em;
+    vertical-align: 1px;
+}
+.ainav2.ainav2-dark .ainav2-fx-ailabel,
+html[data-bs-theme="dark"] .ainav2 .ainav2-fx-ailabel {
+    background: rgba(167, 139, 250, .18);
+    color: #c4b5fd;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) .ainav2 .ainav2-fx-ailabel {
+        background: rgba(167, 139, 250, .18);
+        color: #c4b5fd;
+    }
+}

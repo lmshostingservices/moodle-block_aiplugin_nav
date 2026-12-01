@@ -2,6 +2,14 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.10] - 2026-12-01
+
+### Added
+- Responsible AI (EU AI Act): in Ask AI, every AI-written sentence and the AI summary now show an "AI-generated" label and carry `data-ai-generated="true"`, so people and software can tell AI text apart (Article 50(2), which applies to systems already on the market from 2 December 2026). Smart match results, which are not AI-written, are unchanged.
+- `docs/eu-ai-act.md`: what uses AI, classification (not high-risk), where requests go (the site's own Moodle AI provider; nothing to LMS Labs, no credits), transparency measures, how to switch AI picks off, provider and deployer roles, known limits and dates.
+
+Nothing to do after upgrading.
+
 ## [2.7.9] - 2026-12-01
 
 Follows 2.7.8. Brings in the Moodle 5.3 fixes and the credentials change that were built after 2.7.5 but never reached a release (they were numbered 2.7.6 and 2.7.7 locally; those numbers went to catalogue refreshes). Checked on Moodle 5.3.1 (Boost, light and dark) and Moodle 4.5, at 1920, 1366, 900 and 390 px.

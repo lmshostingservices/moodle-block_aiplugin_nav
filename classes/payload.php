@@ -392,7 +392,7 @@ class block_aiplugin_nav_payload {
         ) {
             return null;
         }
-        $keys = ['ai_failed', 'ai_off', 'ai_policy', 'ai_policy_accept', 'ai_unavailable', 'ask_admin',
+        $keys = ['ai_failed', 'ai_generated', 'ai_off', 'ai_policy', 'ai_policy_accept', 'ai_unavailable', 'ask_admin',
             'ask_copied', 'best', 'button_sub', 'button_title', 'close', 'count', 'count_one', 'docs', 'enlarge',
             'error', 'examples', 'features', 'find', 'for_admin', 'get', 'good', 'heading', 'install', 'installed',
             'installed_activity', 'installed_other', 'kicker', 'lead', 'less', 'listening', 'mic', 'mic_denied',

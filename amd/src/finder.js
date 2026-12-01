@@ -727,7 +727,9 @@ define(['core/ajax'], function(Ajax) {
         els.rtitle.textContent = lastTitle;
         els.count.textContent = items.length === 1 ? S.count_one : fill(S.count, {a: items.length});
         if (fromAi && res.summary) {
-            els.summary.innerHTML = icon('spark') + '<span>' + esc(res.summary) + '</span>';
+            els.summary.innerHTML = icon('spark') + '<span><span class="ainav2-fx-ailabel">' + esc(S.ai_generated) +
+                '</span> ' + esc(res.summary) + '</span>';
+            els.summary.setAttribute('data-ai-generated', 'true');
             els.summary.hidden = false;
         } else {
             els.summary.hidden = true;
@@ -827,9 +829,12 @@ define(['core/ajax'], function(Ajax) {
         }
         h += '</div>';
         h += '<h3 class="ainav2-fx-name">' + esc(it.name) + '</h3>';
-        if (it.why) {
-            h += '<p class="ainav2-fx-why' + (fromAi ? ' ainav2-fx-whyai' : '') + '">' +
-                icon(fromAi ? 'spark' : 'bolt') + '<span>' + esc(it.why) + '</span></p>';
+        if (it.why && fromAi) {
+            // AI-written text is labelled for people and marked for machines (EU AI Act, Article 50(2)).
+            h += '<p class="ainav2-fx-why ainav2-fx-whyai" data-ai-generated="true">' + icon('spark') +
+                '<span><span class="ainav2-fx-ailabel">' + esc(S.ai_generated) + '</span> ' + esc(it.why) + '</span></p>';
+        } else if (it.why) {
+            h += '<p class="ainav2-fx-why">' + icon('bolt') + '<span>' + esc(it.why) + '</span></p>';
         }
         h += '<p class="ainav2-fx-pitch">' + esc(it.pitch) + '</p>';
 

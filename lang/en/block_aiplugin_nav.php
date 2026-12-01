@@ -325,6 +325,7 @@ $string['finder_ai'] = 'AI picks';
 $string['finder_ai_auto'] = 'Use Moodle AI when a provider is set up';
 $string['finder_ai_desc'] = 'The Plugin Finder always gives instant Smart match results. When this is on and the site has a Moodle AI provider for text generation (Moodle 4.5 or later, Site administration > AI), it also asks that AI to choose the best plugins and explain why. Only plugins in the approved LMS Labs catalogue can be recommended. No LMS Labs credits are used.';
 $string['finder_ai_failed'] = 'The AI did not answer in time, so these are Smart match results.';
+$string['finder_ai_generated'] = 'AI-generated';
 $string['finder_ai_off'] = 'Smart match results.';
 $string['finder_ai_offsetting'] = 'Off: Smart match only';
 $string['finder_ai_policy'] = 'Want AI picks too? They use your site\'s AI provider, which needs you to accept the site\'s AI usage policy first.';
