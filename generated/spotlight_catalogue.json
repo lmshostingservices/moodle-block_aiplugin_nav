@@ -2408,6 +2408,34 @@
       "order": 86,
       "status": "ready",
       "hidden": false
+    },
+    {
+      "component": "local_lmslabs_coach",
+      "name": "Completion Coach",
+      "subtitle": "",
+      "category": "training",
+      "type": "Admin tool",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "A Claude coach that knows where each learner is in their Moodle course and steers them to completion without doing the work for them.",
+      "features": [
+        "Completion Coach",
+        "local",
+        "Install: /local/lmslabs_coach/",
+        "Moodle 4.1 to 5.3"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/completion-coach",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/local_lmslabs_coach.jpg",
+      "spotlightEligible": true,
+      "order": 87,
+      "status": "ready",
+      "hidden": false
     }
   ]
 }
