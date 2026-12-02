@@ -4,10 +4,9 @@ All notable changes to this plugin will be documented in this file.
 
 ## [2.7.11] - 2026-12-02
 
-### Added
-- Completion Coach (`local_lmslabs_coach`) is now in the plugin catalogue, so it shows in Quick Links, in search, in the Spotlight fallback list and in Check for updates.
-
-Nothing to do after upgrading.
+### Changed
+- Refresh Quick Links and Spotlight from the approved public LMS Labs catalogue.
+- Preserve approved prices and exclude hidden, testing and private products.
 
 ## [2.7.10] - 2026-12-01
 
