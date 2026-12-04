@@ -177,7 +177,7 @@
       "type": "Quiz report",
       "accent": "#ff9a1f",
       "accent2": "#e8453c",
-      "description": "Generate AI-powered essay feedback with flexible marking criteria. Integrates with Moodle™'s quiz report system.",
+      "description": "Feedback follows quiz, site or learner language. Disabling guide uploads hides the control while attached guides stay in use.",
       "features": [
         "Essay feedback",
         "Flexible marking criteria",
@@ -1997,12 +1997,12 @@
       "type": "Activity",
       "accent": "#334155",
       "accent2": "#64748b",
-      "description": "Create illustrated learning books with short narrated concept, action and outcome cards, periodic recaps and true/false checks.",
+      "description": "Create illustrated learning books with short narrated concept, action and outcome cards, periodic recaps and true/false checks. Version 1.13.0 adds measured real-speed human motion, event-timed sound, Moodle Design System styling, clearer pick-question labels and feedback, and an off-by-default complex-motion setting.",
       "features": [
         "AI Visual Learning",
         "mod",
         "Install: /mod/visuallearning/",
-        "Moodle™ 4.5 LTS–5.3"
+        "Moodle 4.4 and later (tested through 5.3)"
       ],
       "stat": {
         "value": "",
@@ -2193,7 +2193,7 @@
       "type": "Admin tool",
       "accent": "#334155",
       "accent2": "#64748b",
-      "description": "A Moodle™ theme with task-based navigation, Ctrl+K/Cmd+K search, one-click accent colour, student view, visual help and streamlined admin screens for courses, people, completion and grading. Built on Boost and free to install, with no AI-credit or plugin purchase cost.",
+      "description": "A Moodle™ theme built on the Moodle Design System, with task-based navigation, Ctrl+K/Cmd+K search, one-click accent colour, student view, visual help and streamlined admin screens for courses, people, completion and grading. No one-time plugin purchase cost or LMS Labs AI credits.",
       "features": [
         "Premium SaaS",
         "theme",

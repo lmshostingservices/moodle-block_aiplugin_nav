@@ -2,7 +2,7 @@
 
 All notable changes to this plugin will be documented in this file.
 
-## [2.7.11] - 2026-12-02
+## [2.7.12] - 2026-12-04
 
 ### Changed
 - Refresh Quick Links and Spotlight from the approved public LMS Labs catalogue.
