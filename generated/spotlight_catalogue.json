@@ -177,7 +177,7 @@
       "type": "Quiz report",
       "accent": "#ff9a1f",
       "accent2": "#e8453c",
-      "description": "Feedback follows quiz, site or learner language. Disabling guide uploads hides the control while attached guides stay in use.",
+      "description": "Grade with LMS Labs credits or a subscribed BYOK provider. Includes suggestion-accuracy reporting, a paged grading queue and Moodle Design System controls.",
       "features": [
         "Essay feedback",
         "Flexible marking criteria",
@@ -457,7 +457,7 @@
       "type": "Block",
       "accent": "#fb923c",
       "accent2": "#f43f5e",
-      "description": "Centralized monitoring of ungraded essays with email notifications. Add to Dashboard or any page.",
+      "description": "A course-aware AI Essay Grader queue with email alerts, accessible Moodle Design System styling, dark-mode support and clear human approval controls.",
       "features": [
         "Ungraded essay monitoring",
         "Central overview",
@@ -1514,6 +1514,62 @@
       "hidden": false
     },
     {
+      "component": "quizaccess_webcamproctor",
+      "name": "Webcam Proctoring",
+      "subtitle": "",
+      "category": "training",
+      "type": "Quiz access rule",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "Webcam proctoring for Moodle quizzes. Students consent and take a baseline photo, snapshots are compared by AI face matching, and a teacher makes every decision.",
+      "features": [
+        "Webcam Proctoring",
+        "Quiz access rule",
+        "Install: /mod/quiz/accessrule/webcamproctor/",
+        "Moodle™ 4.5 to 5.3"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/webcam-proctoring",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/quizaccess_webcamproctor.jpg",
+      "spotlightEligible": true,
+      "order": 55,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "component": "mod_practicalassessment",
+      "name": "AI Practical Assessment",
+      "subtitle": "",
+      "category": "content",
+      "type": "Activity",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "Generate workplace-based practical assessments with custom tabbed grading interface. Features Tab 1: Workplace Forms (student work 60% + grading columns 40%) and Tab 2: Skills Assessment with occasion columns (1-3 occasions). Includes industry-standard workplace forms (SWMS, JSA, Hazard Reports, Incident Reports, Toolbox Talks, Equipment Inspections, Permits to Work), S/NYS result badges per criterion with mandatory feedback for NYS items, sticky grade summary bar with real-time progress, AI grading suggestions for workplace forms, and 100% competency scoring (max grade = criteria count = grade to pass). ASQA 2025 compliant with 8-column mapping export. 50-country Chirp 3 HD selector, optional state field for international users.",
+      "features": [
+        "AI Practical Assessment",
+        "Activity Module",
+        "Install: /mod/practicalassessment/",
+        "Moodle™ 4.5 to 5.3"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/ai-practical-assessment",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/mod_practicalassessment.jpg",
+      "spotlightEligible": true,
+      "order": 56,
+      "status": "ready",
+      "hidden": false
+    },
+    {
       "component": "local_chirpvoice",
       "name": "AI SCORM Voiceover",
       "subtitle": "",
@@ -1537,7 +1593,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_chirpvoice.jpg",
       "spotlightEligible": true,
-      "order": 55,
+      "order": 57,
       "status": "ready",
       "hidden": false
     },
@@ -1565,7 +1621,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_custompage.jpg",
       "spotlightEligible": true,
-      "order": 56,
+      "order": 58,
       "status": "ready",
       "hidden": false
     },
@@ -1593,7 +1649,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_studentemail.jpg",
       "spotlightEligible": true,
-      "order": 57,
+      "order": 59,
       "status": "ready",
       "hidden": false
     },
@@ -1621,7 +1677,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/auth_studentemail.jpg",
       "spotlightEligible": true,
-      "order": 58,
+      "order": 60,
       "status": "ready",
       "hidden": false
     },
@@ -1644,12 +1700,40 @@
         "value": "",
         "label": ""
       },
-      "docs": "https://lms-labs.com/docs/rto-compliance",
+      "docs": "https://lms-labs.com/docs/rto-compliance-dashboard",
       "usage": "",
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_rtocompliance.jpg",
       "spotlightEligible": true,
-      "order": 59,
+      "order": 61,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "component": "assignfeedback_aipdf",
+      "name": "AI PDF Assignment Grader",
+      "subtitle": "",
+      "category": "training",
+      "type": "Admin tool",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "Assess submitted PDF answers against a teacher-reviewed marking guide. AI proposes marks and feedback with source-page evidence. Teachers edit and explicitly approve before grades change. Usage: 1 credit per page.",
+      "features": [
+        "AI PDF Assignment Grader",
+        "Assignment Feedback Plugin",
+        "Install: /mod/assign/feedback/aipdf/",
+        "Moodle™ 4.5 to 5.3"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/ai-pdf-grader",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/assignfeedback_aipdf.jpg",
+      "spotlightEligible": true,
+      "order": 62,
       "status": "ready",
       "hidden": false
     },
@@ -1677,7 +1761,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_rplkit.jpg",
       "spotlightEligible": true,
-      "order": 60,
+      "order": 63,
       "status": "ready",
       "hidden": false
     },
@@ -1705,7 +1789,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_campion.jpg",
       "spotlightEligible": true,
-      "order": 61,
+      "order": 64,
       "status": "ready",
       "hidden": false
     },
@@ -1733,7 +1817,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_student_export.jpg",
       "spotlightEligible": true,
-      "order": 62,
+      "order": 65,
       "status": "ready",
       "hidden": false
     },
@@ -1761,7 +1845,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_certificatepro.jpg",
       "spotlightEligible": true,
-      "order": 63,
+      "order": 66,
       "status": "ready",
       "hidden": false
     },
@@ -1789,7 +1873,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/availability_workshopattendance.jpg",
       "spotlightEligible": true,
-      "order": 64,
+      "order": 67,
       "status": "ready",
       "hidden": false
     },
@@ -1817,7 +1901,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_labeldiagram.jpg",
       "spotlightEligible": true,
-      "order": 65,
+      "order": 68,
       "status": "ready",
       "hidden": false
     },
@@ -1845,7 +1929,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_trainingmatrix.jpg",
       "spotlightEligible": true,
-      "order": 66,
+      "order": 69,
       "status": "ready",
       "hidden": false
     },
@@ -1873,7 +1957,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_trainingpathways.jpg",
       "spotlightEligible": true,
-      "order": 67,
+      "order": 70,
       "status": "ready",
       "hidden": false
     },
@@ -1901,7 +1985,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_trainingmatrix.jpg",
       "spotlightEligible": true,
-      "order": 68,
+      "order": 71,
       "status": "ready",
       "hidden": false
     },
@@ -1929,7 +2013,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_trainingmatrix_teacher.jpg",
       "spotlightEligible": true,
-      "order": 69,
+      "order": 72,
       "status": "ready",
       "hidden": false
     },
@@ -1957,7 +2041,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_trainingpathways.jpg",
       "spotlightEligible": true,
-      "order": 70,
+      "order": 73,
       "status": "ready",
       "hidden": false
     },
@@ -1985,7 +2069,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_aisafetyhazards.jpg",
       "spotlightEligible": true,
-      "order": 71,
+      "order": 74,
       "status": "ready",
       "hidden": false
     },
@@ -2013,7 +2097,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_visuallearning.jpg",
       "spotlightEligible": true,
-      "order": 72,
+      "order": 75,
       "status": "ready",
       "hidden": false
     },
@@ -2041,7 +2125,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/assignsubmission_videoevidence.jpg",
       "spotlightEligible": true,
-      "order": 73,
+      "order": 76,
       "status": "ready",
       "hidden": false
     },
@@ -2069,7 +2153,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_aispeakwrite.jpg",
       "spotlightEligible": true,
-      "order": 74,
+      "order": 77,
       "status": "ready",
       "hidden": false
     },
@@ -2097,7 +2181,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_fastgrade.jpg",
       "spotlightEligible": true,
-      "order": 75,
+      "order": 78,
       "status": "ready",
       "hidden": false
     },
@@ -2125,7 +2209,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_evidencechecklist.jpg",
       "spotlightEligible": true,
-      "order": 76,
+      "order": 79,
       "status": "ready",
       "hidden": false
     },
@@ -2153,7 +2237,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_emailstudents.jpg",
       "spotlightEligible": true,
-      "order": 77,
+      "order": 80,
       "status": "ready",
       "hidden": false
     },
@@ -2181,7 +2265,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/tool_speedup.jpg",
       "spotlightEligible": true,
-      "order": 78,
+      "order": 81,
       "status": "ready",
       "hidden": false
     },
@@ -2209,7 +2293,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/theme_lmslabs.jpg",
       "spotlightEligible": true,
-      "order": 79,
+      "order": 82,
       "status": "ready",
       "hidden": false
     },
@@ -2237,7 +2321,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_aiscience.jpg",
       "spotlightEligible": true,
-      "order": 80,
+      "order": 83,
       "status": "ready",
       "hidden": false
     },
@@ -2265,7 +2349,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_aicoursebuilder.jpg",
       "spotlightEligible": true,
-      "order": 81,
+      "order": 84,
       "status": "ready",
       "hidden": false
     },
@@ -2293,7 +2377,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_aivirtualclassroom.jpg",
       "spotlightEligible": true,
-      "order": 82,
+      "order": 85,
       "status": "ready",
       "hidden": false
     },
@@ -2321,7 +2405,63 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_clientportal.jpg",
       "spotlightEligible": true,
-      "order": 83,
+      "order": 86,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "component": "mod_coursekit",
+      "name": "Course Kit",
+      "subtitle": "",
+      "category": "content",
+      "type": "Activity",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "Create Moodle course lesson drafts as accessible HTML from a teacher's prompt.",
+      "features": [
+        "Course Kit",
+        "mod",
+        "Install: /mod/coursekit/",
+        "Moodle™ 4.5 to 5.3."
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/course-kit",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/mod_coursekit.jpg",
+      "spotlightEligible": true,
+      "order": 87,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "component": "local_aitransparency",
+      "name": "AI Transparency",
+      "subtitle": "",
+      "category": "training",
+      "type": "Admin tool",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "One product with three components: in-Moodle AI rules, student declarations, and an anonymous poll. No AI-provider calls or per-use AI charges.",
+      "features": [
+        "AI Transparency",
+        "Local Plugin",
+        "Install: /local/aitransparency/",
+        "Moodle™ 4.5 - 5.3"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/ai-transparency",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/local_aitransparency.jpg",
+      "spotlightEligible": true,
+      "order": 88,
       "status": "ready",
       "hidden": false
     },
@@ -2349,7 +2489,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_sellcourses.jpg",
       "spotlightEligible": true,
-      "order": 84,
+      "order": 89,
       "status": "ready",
       "hidden": false
     },
@@ -2377,7 +2517,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/enrol_sellcourses.jpg",
       "spotlightEligible": true,
-      "order": 85,
+      "order": 90,
       "status": "ready",
       "hidden": false
     },
@@ -2405,7 +2545,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_credly.jpg",
       "spotlightEligible": true,
-      "order": 86,
+      "order": 91,
       "status": "ready",
       "hidden": false
     },
@@ -2433,7 +2573,35 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_lmslabs_coach.jpg",
       "spotlightEligible": true,
-      "order": 87,
+      "order": 92,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "component": "block_trainingplan",
+      "name": "Training Plan",
+      "subtitle": "",
+      "category": "training",
+      "type": "Block",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "Keeps training plans moving with a weekly overdue digest for trainers. Each trainer gets one email listing learners who are behind in their courses; learners are not emailed. Includes a notification switch, test-recipient allowlist, historical cutoff and audit log.",
+      "features": [
+        "Training Plan",
+        "Block Plugin",
+        "Install: /blocks/trainingplan/",
+        "Moodle™ 4.5 to 5.3"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/training-plan",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/block_trainingplan.jpg",
+      "spotlightEligible": true,
+      "order": 93,
       "status": "ready",
       "hidden": false
     }
