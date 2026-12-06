@@ -2,6 +2,16 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.13] - 2026-12-06
+
+### Added
+- Quick Links and Spotlight now list six new LMS Labs plugins: AI PDF Feedback, Training Plan,
+  AI Transparency, Course Kit, Practical Assessment and Webcam Proctor.
+
+### Changed
+- Catalogue regenerated from the public LMS Labs catalogue. Completion Coach stays listed.
+  Nothing for site administrators to do.
+
 ## [2.7.12] - 2026-12-04
 
 ### Changed
