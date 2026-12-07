@@ -2,6 +2,12 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.15] - 2026-12-07
+
+### Fixed
+- The course report's remedial pass rates keep working with AI Quiz Remediation 1.6.1 and later, which
+  renamed its database tables. Older AI Quiz Remediation versions keep working too. Nothing to do after upgrading.
+
 ## [2.7.14] - 2026-12-07
 
 ### Changed

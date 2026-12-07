@@ -373,21 +373,28 @@ final class question_stats {
     private static function remedial_pass_rates(int $kcid): array {
         global $DB;
         $dbman = $DB->get_manager();
-        foreach (['local_aiqr_job', 'local_aiqr_module', 'local_aiqr_completion'] as $tablename) {
+        // AI Quiz Remediation 1.6.1 renamed its tables from local_aiqr_* to local_aiquizremedial_*.
+        if ($dbman->table_exists(new \xmldb_table('local_aiquizremedial_job'))) {
+            [$jobtable, $moduletable, $completionname] =
+                ['local_aiquizremedial_job', 'local_aiquizremedial_module', 'local_aiquizremedial_compl'];
+        } else {
+            [$jobtable, $moduletable, $completionname] = ['local_aiqr_job', 'local_aiqr_module', 'local_aiqr_completion'];
+        }
+        foreach ([$jobtable, $moduletable, $completionname] as $tablename) {
             if (!$dbman->table_exists(new \xmldb_table($tablename))) {
                 return [];
             }
         }
-        $completiontable = new \xmldb_table('local_aiqr_completion');
+        $completiontable = new \xmldb_table($completionname);
         $correctfield = new \xmldb_field('checkcorrect');
         if (!$dbman->field_exists($completiontable, $correctfield)) {
             return [];
         }
         $counts = $DB->get_records_sql(
             "SELECT j.questionid, COUNT(c.id) AS total, SUM(c.checkcorrect) AS correct
-               FROM {local_aiqr_job} j
-               JOIN {local_aiqr_module} m ON m.jobid = j.id
-               JOIN {local_aiqr_completion} c ON c.moduleid = m.id
+               FROM {" . $jobtable . "} j
+               JOIN {" . $moduletable . "} m ON m.jobid = j.id
+               JOIN {" . $completionname . "} c ON c.moduleid = m.id
               WHERE j.sourcetype = :sourcetype
                 AND j.kcid = :kcid
                 AND c.checkcorrect IS NOT NULL
