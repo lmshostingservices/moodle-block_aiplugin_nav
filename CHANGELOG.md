@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.14] - 2026-12-07
+
+### Changed
+- Cohort Branding's description in Quick Links and Spotlight now matches the LMS Labs store for Cohort Branding 1.4.5:
+  uploaded logos, CSV import of cohorts and logos, and Client Portal sign-in logos. Searching for "upload logo" or
+  "csv import" now finds it. No other plugin's listing changed. Nothing for site administrators to do.
+
 ## [2.7.13] - 2026-12-06
 
 ### Added

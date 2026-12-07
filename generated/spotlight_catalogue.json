@@ -737,12 +737,12 @@
       "type": "Admin tool",
       "accent": "#ec4899",
       "accent2": "#8b5cf6",
-      "description": "Multi-tenant branding per cohort. Assign custom logos, primary/secondary colors, and fonts to cohorts. Users see their cohort's branding site-wide. Priority system for users in multiple cohorts. MUC caching, strict validation, safe CSS generation.",
+      "description": "Give each cohort its own logo, colours and font. People see their cohort's branding across the site. Logos are uploaded as files, and the CSV import can create cohorts and download each school's logo and colours automatically. Priority decides which branding wins for people in several cohorts, and Client Portal users get their main organisation's branding.",
       "features": [
-        "Cohort logos",
-        "Custom colours",
-        "Custom fonts",
-        "Multi-cohort priorities"
+        "Logo, colour and font per cohort",
+        "CSV cohort and logo import",
+        "Client Portal sign-in logos",
+        "Priority-based branding"
       ],
       "stat": {
         "value": "1",

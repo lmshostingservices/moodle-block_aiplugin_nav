@@ -28,9 +28,9 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_aiplugin_nav';
 // Ten-digit Marketplace scheme: YYYYMMDDXX.
-$plugin->version = 2026120600;
-$plugin->release = '2.7.13';
-$plugin->release_prev = '2.7.12';
+$plugin->version = 2026120700;
+$plugin->release = '2.7.14';
+$plugin->release_prev = '2.7.13';
 $plugin->requires = 2022041900;
 $plugin->supported = [400, 503];
 $plugin->maturity = MATURITY_STABLE;

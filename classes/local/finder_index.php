@@ -534,7 +534,7 @@ class finder_index {
                 'audience' => 'admin',
             ],
             'local_cohortbranding' => [
-                'need' => 'different branding per client cohort logos colours multi tenant',
+                'need' => 'different branding per client cohort logos colours fonts multi tenant upload logo csv import',
                 'audience' => 'admin',
             ],
             'local_ailogin' => [

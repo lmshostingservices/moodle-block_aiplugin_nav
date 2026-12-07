@@ -1204,8 +1204,8 @@ class block_aiplugin_nav extends block_base {
                 'plugin_name' => 'cohortbranding',
                 'icon' => 'palette',
                 'category' => 'branding',
-                'description' => 'Multi-tenant branding per cohort with logos, colours, fonts, and priority system for multi-coh' .
-                    'ort users.',
+                'description' => 'Give each cohort its own logo, colours and font. Logos are uploaded as files, the CSV import ' .
+                    'can create cohorts and download logos, and priority decides which branding wins.',
                 'access' => 'Site admin > Appearance > Cohort Branding',
             ],
             [
