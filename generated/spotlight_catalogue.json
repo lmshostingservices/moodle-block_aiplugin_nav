@@ -1094,19 +1094,19 @@
       "hidden": false
     },
     {
-      "component": "local_recertify",
-      "name": "Course Recertification",
+      "component": "local_lmslabsrecertify",
+      "name": "LMS Labs Course Recertification",
       "subtitle": "",
       "category": "training",
       "type": "Admin tool",
       "accent": "#f59e0b",
       "accent2": "#8b5cf6",
-      "description": "Automatically resets activity completion, course completion, and optionally grades for enrolled learners on a recurring schedule — so they must re-certify every N months. Relative (rolling anniversary) or fixed calendar schedule, advance warning notifications, configurable reset depth, and a full audit log.",
+      "description": "Schedule course recertification with configurable resets, advance learner notices and a full audit log.",
       "features": [
-        "Recurring schedules",
-        "Rolling or fixed dates",
-        "Advance warnings",
-        "Configurable reset depth"
+        "Recurring and fixed schedules",
+        "Configurable reset depth",
+        "Advance learner notices",
+        "Full audit log"
       ],
       "stat": {
         "value": "Auto",
@@ -1115,7 +1115,7 @@
       "docs": "https://lms-labs.com/docs/course-recertification",
       "usage": "",
       "includes": "",
-      "image": "https://lms-labs.com/spotlight/local_recertify.jpg",
+      "image": "https://lms-labs.com/spotlight/local_lmslabsrecertify.jpg",
       "spotlightEligible": true,
       "order": 40,
       "status": "ready",
@@ -1598,19 +1598,19 @@
       "hidden": false
     },
     {
-      "component": "local_custompage",
-      "name": "Custom Pages",
+      "component": "local_lmslabspages",
+      "name": "LMS Labs Intranet Pages",
       "subtitle": "",
       "category": "branding",
       "type": "Admin tool",
       "accent": "#334155",
       "accent2": "#64748b",
-      "description": "Allows Moodle admins to create custom HTML pages accessible from the site navigation. Pages are managed through a report-builder-style interface and support full HTML content with sortable ordering.",
+      "description": "Create Moodle intranet hubs and pages with navigation, audience controls, documents, read confirmations and audit evidence.",
       "features": [
-        "Custom HTML pages",
-        "Site navigation links",
-        "Page management interface",
-        "Sortable page order"
+        "Intranet hubs and pages",
+        "Audience-based access",
+        "Documents and Moodle blocks",
+        "Read confirmations and reports"
       ],
       "stat": {
         "value": "",
@@ -1619,7 +1619,7 @@
       "docs": "https://lms-labs.com/docs/custom-pages",
       "usage": "",
       "includes": "",
-      "image": "https://lms-labs.com/spotlight/local_custompage.jpg",
+      "image": "https://lms-labs.com/spotlight/local_lmslabspages.jpg",
       "spotlightEligible": true,
       "order": 58,
       "status": "ready",
@@ -2466,6 +2466,62 @@
       "hidden": false
     },
     {
+      "component": "assignsubmission_aideclaration",
+      "name": "AI use declaration for assignments",
+      "subtitle": "",
+      "category": "training",
+      "type": "Admin tool",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "Add a structured AI use declaration to assignment submissions. Requires AI Transparency for Moodle™.",
+      "features": [
+        "AI use declaration for assignments",
+        "Assignment Submission Plugin",
+        "Install: /mod/assign/submission/aideclaration/",
+        "Moodle™ 4.5 - 5.3"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/ai-transparency",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/assignsubmission_aideclaration.jpg",
+      "spotlightEligible": true,
+      "order": 89,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "component": "quizaccess_aideclaration",
+      "name": "AI rules and pledge for quizzes",
+      "subtitle": "",
+      "category": "training",
+      "type": "Quiz access rule",
+      "accent": "#334155",
+      "accent2": "#64748b",
+      "description": "Show quiz AI rules and require a student pledge before each attempt. Requires AI Transparency for Moodle™.",
+      "features": [
+        "AI rules and pledge for quizzes",
+        "Quiz Access Rule",
+        "Install: /mod/quiz/accessrule/aideclaration/",
+        "Moodle™ 4.5 - 5.3"
+      ],
+      "stat": {
+        "value": "",
+        "label": ""
+      },
+      "docs": "https://lms-labs.com/docs/ai-transparency",
+      "usage": "",
+      "includes": "",
+      "image": "https://lms-labs.com/spotlight/quizaccess_aideclaration.jpg",
+      "spotlightEligible": true,
+      "order": 90,
+      "status": "ready",
+      "hidden": false
+    },
+    {
       "component": "local_sellcourses",
       "name": "Sell Courses for Moodle™",
       "subtitle": "",
@@ -2489,7 +2545,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_sellcourses.jpg",
       "spotlightEligible": true,
-      "order": 89,
+      "order": 91,
       "status": "ready",
       "hidden": false
     },
@@ -2517,7 +2573,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/enrol_sellcourses.jpg",
       "spotlightEligible": true,
-      "order": 90,
+      "order": 92,
       "status": "ready",
       "hidden": false
     },
@@ -2545,7 +2601,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_credly.jpg",
       "spotlightEligible": true,
-      "order": 91,
+      "order": 93,
       "status": "ready",
       "hidden": false
     },
@@ -2573,7 +2629,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_lmslabs_coach.jpg",
       "spotlightEligible": true,
-      "order": 92,
+      "order": 94,
       "status": "ready",
       "hidden": false
     },
@@ -2601,7 +2657,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_trainingplan.jpg",
       "spotlightEligible": true,
-      "order": 93,
+      "order": 95,
       "status": "ready",
       "hidden": false
     }
