@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.16] - 2026-12-09
+
+### Changed
+- Quick Links now lists the renamed plugins under their new names: LMS Labs Two-Factor Login and SSO
+  (auth_lmslabs2fa, was auth_simple2fa), LMS Labs Help Assistant (local_lmslabshelp, was local_moodlesupport)
+  and AI Slideshow with Voiceover (mod_lmslabsslideshow, was mod_slideshow). Catalogue entries refreshed.
+
 ## [2.7.15] - 2026-12-07
 
 ### Fixed
