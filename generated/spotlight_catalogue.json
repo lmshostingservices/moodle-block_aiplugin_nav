@@ -93,7 +93,7 @@
       "type": "Activity",
       "accent": "#f97316",
       "accent2": "#a855f7",
-      "description": "AI-powered slide presentations for retail and RTO staff. Choose Product Slides (upload a PDF, AI generates structured product slides) or Concept Slides (enter a concept, AI generates 7 structured learning slides with Imagen 4 Ultra AI images). AI Course Builder can use Concept Slides as a native lesson tool.",
+      "description": "AI-powered slide presentations for any team. Upload a product, process or training PDF to create structured slides, or enter a concept to generate seven learning slides with AI images. Add optional voiceover for onboarding, product knowledge and other learning. AI Course Builder can use Concept Slides as a native lesson tool.",
       "features": [
         "PDF-to-product slides",
         "Concept-based presentations",
@@ -394,7 +394,7 @@
       "hidden": false
     },
     {
-      "component": "mod_slideshow",
+      "component": "mod_lmslabsslideshow",
       "name": "AI Slideshow",
       "subtitle": "with Voiceover",
       "category": "content",
@@ -415,7 +415,7 @@
       "docs": "https://lms-labs.com/docs/slideshow",
       "usage": "",
       "includes": "",
-      "image": "https://lms-labs.com/spotlight/mod_slideshow.jpg",
+      "image": "https://lms-labs.com/spotlight/mod_lmslabsslideshow.jpg",
       "spotlightEligible": true,
       "order": 15,
       "status": "ready",
@@ -618,8 +618,8 @@
       "hidden": false
     },
     {
-      "component": "local_moodlesupport",
-      "name": "AI Support",
+      "component": "local_lmslabshelp",
+      "name": "LMS Labs Help Assistant",
       "subtitle": "",
       "category": "monitor",
       "type": "Admin tool",
@@ -639,7 +639,7 @@
       "docs": "https://lms-labs.com/docs/ai-support",
       "usage": "",
       "includes": "",
-      "image": "https://lms-labs.com/spotlight/local_moodlesupport.jpg",
+      "image": "https://lms-labs.com/spotlight/local_lmslabshelp.jpg",
       "spotlightEligible": true,
       "order": 23,
       "status": "ready",
@@ -674,9 +674,9 @@
       "hidden": false
     },
     {
-      "component": "auth_simple2fa",
-      "name": "Simple 2FA",
-      "subtitle": "& SSO",
+      "component": "auth_lmslabs2fa",
+      "name": "LMS Labs Two-Factor Login and SSO",
+      "subtitle": "",
       "category": "security",
       "type": "Authentication",
       "accent": "#10b981",
@@ -695,7 +695,7 @@
       "docs": "https://lms-labs.com/docs/simple-2fa",
       "usage": "",
       "includes": "",
-      "image": "https://lms-labs.com/spotlight/auth_simple2fa.jpg",
+      "image": "https://lms-labs.com/spotlight/auth_lmslabs2fa.jpg",
       "spotlightEligible": true,
       "order": 25,
       "status": "ready",
@@ -1073,7 +1073,7 @@
       "type": "Block",
       "accent": "#8b5cf6",
       "accent2": "#22d3ee",
-      "description": "Per-unit and per-attempt participation evidence for any course. Summary and Detail views with real start/finish timestamps, engaged time-on-task, search, sortable headers, filters and CSV export. Reads durable activity tables, so it is complete even with short log retention.",
+      "description": "Warning: live v1.0.8 lacks db/install.xml; Moodle 5.3 XMLDB error persists. No corrected ZIP is released. Per-unit and per-attempt evidence, engaged time-on-task, search, filters and CSV export from durable activity tables.",
       "features": [
         "Per-unit evidence",
         "Per-attempt detail",
@@ -1689,7 +1689,7 @@
       "type": "Block",
       "accent": "#334155",
       "accent2": "#64748b",
-      "description": "Tier-aware Dashboard block surfacing quick links to the RTO Compliance plugin. Site administrators and managers see the full management menu (Dashboard, Student records, Qualification builder, Student results, Certificates, Trainers, Surveys, AVETMISS reports). Trainers see their trainer dashboard and own credential certificates. Students see nothing. Addable to /my (Moodle Dashboard), the site front page, and any course page so managers can launch RTO Compliance from anywhere without hunting through Site Administration. Requires local_rtocompliance v4.2.32 or later.",
+      "description": "Warning: live v1.0.6 has the wrong ZIP folder and an unmet dependency; no corrected customer ZIP is released. Role-aware links let managers and trainers open RTO Compliance tools from the Dashboard, site front page or courses. Later GitHub source corrects the dependency floor to 2026050500, but that fix is not in a customer ZIP.",
       "features": [
         "Role-aware quick links",
         "Management menu",
@@ -2081,7 +2081,7 @@
       "type": "Activity",
       "accent": "#334155",
       "accent2": "#64748b",
-      "description": "Create illustrated learning books with short narrated concept, action and outcome cards, periodic recaps and true/false checks. Version 1.13.0 adds measured real-speed human motion, event-timed sound, Moodle Design System styling, clearer pick-question labels and feedback, and an off-by-default complex-motion setting.",
+      "description": "Create illustrated learning books with narrated cards and reactive Try it practice. Version 1.15.0 adds Do the steps, where learners carry out a procedure in the scene; Tap to find reveals the real scene state, and teachers can review or switch off each Try it.",
       "features": [
         "AI Visual Learning",
         "mod",
@@ -2361,7 +2361,7 @@
       "type": "Activity",
       "accent": "#334155",
       "accent2": "#64748b",
-      "description": "Live classes inside Moodle™ with a one-time site unlock, translated captions, class summaries, breakout rooms, marked student boards and learner-time pricing.",
+      "description": "Live classes inside Moodle™ with cleaner audio, screen sharing with sound, safer background blur, faster captions, breakout rooms and marked student boards.",
       "features": [
         "AI Virtual Classroom",
         "mod",
