@@ -121,15 +121,15 @@
       "type": "Activity",
       "accent": "#22c55e",
       "accent2": "#0ea5e9",
-      "description": "Generate interactive revision activities from pasted learning content. 8 activity types: ordering, category sorting, column sorting, card selection, matching pairs, flashcards, true/false swipe, and fill in the blank. Scenario-based mode wraps questions in realistic workplace situations with optional country, industry, and worker level context. Version 1.13.0 adds teacher review before release, a release guard, an administrator Responsible AI overview with CSV export, learner notices and machine-readable AI markers, a site-wide pause switch, and Moodle Design System interfaces. These features support the EU AI Act duties.",
+      "description": "Turn learning content into 21 interactive activity types in a full-width learner player with a lesson menu on the left, progress that resumes on any device, results and review. Teachers can edit every activity, preview it as a learner, and configure player settings.",
       "features": [
-        "Eight activity types",
-        "Workplace scenario mode",
-        "Tap and drag interaction",
-        "Completion tracking"
+        "21 activity types",
+        "Full-width learner player",
+        "Edit and preview every type",
+        "Cross-device progress"
       ],
       "stat": {
-        "value": "8",
+        "value": "21",
         "label": "activity types"
       },
       "docs": "https://lms-labs.com/docs/ai-learning-activities",
@@ -345,7 +345,7 @@
       "type": "Admin tool",
       "accent": "#ff6a0f",
       "accent2": "#facc15",
-      "description": "Complete ASQA 2025 Practice Guide compliance system for Australian RTOs. v4.2.43 CERT-TEMPLATE-BUILDER-PRO release rebuilds the visual certificate template builder shipped in v4.2.40 into a 100% ASQA-fact-sheet-compliant premium feature. (1) FIELD CATALOGUE REBUILT — USI removed from required-for testamur and Statement of Attainment (per the ASQA 'Issuing AQF qualifications and statements of attainment' fact sheet, USI must be recorded internally and may NOT appear on the issued document) and HARD-BLOCKED by the validator if an admin drags it onto either type; nrt_logo (Nationally Recognised Training mark) made required-for testamur+SOA; aqf_logo, state_training_authority_logo, authenticity_measure, industry_descriptor, occupational_stream, australian_apprenticeship, language_statement, skill_set_statement, qualification.partofstatement, qualification.completionofcoursestatement all added as first-class typed dynamic fields; the mandatory phrasing ('This is to certify that' / 'has fulfilled the requirements for' / 'Statement of Attainment' heading / 'Record of Results' heading) promoted from plain-text-the-author-must-type to typed certify_statement / attained_statement / statement_of_attainment_heading / record_of_results_heading dynamic fields auto-populated by the renderer. (2) PRE-POPULATED STARTER TEMPLATES — clicking 'Create new template' no longer drops the admin onto a blank canvas; cert_template::build_starter_design(certtype) now lays down a complete ceremony-ready design with EVERY mandatory field already at professional default coordinates: testamur landscape A4 (RTO logo top-centre, large centred student name, qualification block, NRT+AQF logos bottom flanking the signature), SOA portrait A4 (Statement of Attainment heading, units list panel, NRT logo + AQF statement footer), Record of Results portrait A4 (USI recorded here only, units results table, signature), Certificate of Completion landscape A4 (course title centred, no AQF/NRT marks). (3) RTO BRANDING (logo + CEO signature) — new system-context filearea 'rto_branding' (itemid 1 = logo, itemid 2 = CEO signature) uploaded ONCE via the new RTO Branding panel on the template edit screen and auto-painted by the renderer wherever rto.logo / signatory.signature appear, eliminating per-template re-upload pain. (4) EDITOR UX OVERHAUL — new toolbar above the canvas with zoom 50-200%, grid toggle, sample-data toggle, undo/redo (50 step history), Delete to remove selected, Ctrl+D to duplicate, arrow-key nudge (1mm; +Shift = 5mm), Esc to deselect, snap-to-other-field alignment guides (purple lines when within 2mm of another field's edge or centre), per-field z-order buttons, one-click 'Fix' buttons next to validator errors that auto-add the missing field at the recommended starter coordinates. (5) RENDERER painting nrt_logo / aqf_logo / state_training_authority_logo from bundled SVG assets in /pix/, and rto.logo / signatory.signature from the new branding filearea. NCT TOID 50918 cross-tenant verified. Plus everything from v4.2.42 (11 tester feedback items from the 1 May 2026 cross-tenant test pass on vlearnlms.com.au: (1) Trainers list 'Edit / Delete' dropdown widened so the Delete option no longer truncates to 'D…'; (2/3/4) Credential Roles + Vocational Competency Evidence checkbox lists rebuilt as a clean evenly-spaced row stack with hanging-indent label wrap; (5) AI Generate Description button on the trainer Vocational Competency Activity form (drafts the description from activity title + qualification + organisation + dates); (6) Three AI Generate buttons on the TAS Industry Consultation form — Feedback Summary, Training Impact, Assessment Impact — each prompted with the relevant participant fields and ticked categories; (7) Consultation evidence file no longer disappears from the file picker when editing an existing record (file_get_unused_draft_itemid() instead of file_get_submitted_draft_itemid()); (8) Robust suitability email recipient validation — clear error message instead of silently sending to root@localhost when no valid student is selected; (9) Qualification Builder Save now flashes a bright toast-style 'Saved' badge that fades after 2.5s instead of the quiet text label; (10) Suitability Checklist fully rewritten — 16 fixed ASQA Standard 2.2 pre-enrolment requirements (consistent across every TAS), Yes / Unsure / No radios, conditional evidence textarea on Unsure or No, A4 print layout via @page rules, declaration checkbox; (11) Certificates menu wiring confirmed — both lib.php and settings.php correctly point to certificates.php (no change needed). Plus everything from v4.2.41: 4th certificate type — CERTIFICATE OF COMPLETION for non-accredited / general training (looser ASQA validation: no AQF, USI or nationally-recognised-training mark required) — plus a TEST CERTIFICATE GENERATOR that lets an admin issue a sample PDF for any of the 4 types (Testamur, Statement of Attainment, Record of Results, Certificate of Completion) using either the active approved template for that type or the built-in default layout. Built on the world-class visual drag-and-drop CERTIFICATE TEMPLATE BUILDER (v4.2.40) — design your own layouts on a true-to-scale A4 canvas, with full-page background image upload, repositionable mandatory dynamic fields (student, USI, qualification, dates, signatures, QR code), unlimited custom text/date/image/line/box fields, font + colour + size + alignment controls, live ASQA compliance validator that blocks Submit-for-approval until 0 errors, and a draft → approved → active workflow with safe fall-through to the legacy hard-coded layout when no template is active. Plus everything from v4.2.x: Smart Qualification Builder with TGA auto-load (packaging rules + AQF + grouped units), live compliance dashboard restructured to ASQA 2025 Quality Areas (QA1–QA4), group-aware unit selection, Moodle™ course suggestions, 17 compliance tables, Feedback/Complaints & Appeals Register, Third-Party Arrangements, Governance & ADC, Fee Protection, Insurance Register, Training Product Transitions, Validation Schedule, TAS Generator with AI content suggestions, AI Survey Analysis, Predictive Compliance Alerts, AVETMISS Edition 2.3, digital certificates with QR verification, AVETMISS Data Import (NAT file parser), world-class sidebar with live credit balance display, and in-plugin Support Centre with ASQA 2025 Standards guides. — CERTIFICATE OF COMPLETION for non-accredited / general training (looser ASQA validation: no AQF, USI or nationally-recognised-training mark required) — plus a TEST CERTIFICATE GENERATOR that lets an admin issue a sample PDF for any of the 4 types (Testamur, Statement of Attainment, Record of Results, Certificate of Completion) using either the active approved template for that type or the built-in default layout. Built on the world-class visual drag-and-drop CERTIFICATE TEMPLATE BUILDER (v4.2.40) — design your own layouts on a true-to-scale A4 canvas, with full-page background image upload, repositionable mandatory dynamic fields (student, USI, qualification, dates, signatures, QR code), unlimited custom text/date/image/line/box fields, font + colour + size + alignment controls, live ASQA compliance validator that blocks Submit-for-approval until 0 errors, and a draft → approved → active workflow with safe fall-through to the legacy hard-coded layout when no template is active. Plus everything from v4.2.x: Smart Qualification Builder with TGA auto-load (packaging rules + AQF + grouped units), live compliance dashboard restructured to ASQA 2025 Quality Areas (QA1–QA4), group-aware unit selection, Moodle™ course suggestions, 17 compliance tables, Feedback/Complaints & Appeals Register, Third-Party Arrangements, Governance & ADC, Fee Protection, Insurance Register, Training Product Transitions, Validation Schedule, TAS Generator with AI content suggestions, AI Survey Analysis, Predictive Compliance Alerts, AVETMISS Edition 2.3, digital certificates with QR verification, AVETMISS Data Import (NAT file parser), world-class sidebar with live credit balance display, and in-plugin Support Centre with ASQA 2025 Standards guides.",
+      "description": "ASQA 2025 Standards compliance and student management for Australian RTOs, inside Moodle: AVETMISS NAT export, USI verification, certificates and Statements of Attainment, and the registers an RTO keeps for audit.",
       "features": [
         "Trainer credentials",
         "Qualification management",
@@ -1430,6 +1430,34 @@
       "hidden": false
     },
     {
+      "component": "tool_siteshield",
+      "name": "Site Shield",
+      "subtitle": "",
+      "category": "security",
+      "type": "Admin tool",
+      "accent": "#0f6cbf",
+      "accent2": "#084b87",
+      "description": "A free server security toolkit for Moodle™ 4.5 to 5.3. It looks for the backdoors attackers are using on Moodle™ servers today, tells you how to fix each one in plain words, and watches for new changes every 15 minutes.",
+      "features": [
+        "Daily Moodle security scan",
+        "15-minute change watch",
+        "Plain-language hardening guidance",
+        "Optional signed root-engine reports"
+      ],
+      "stat": {
+        "value": "15 min",
+        "label": "change watch"
+      },
+      "docs": "https://lms-labs.com/docs/site-shield",
+      "usage": "Free",
+      "includes": "",
+      "image": "",
+      "spotlightEligible": true,
+      "order": 52,
+      "status": "ready",
+      "hidden": false
+    },
+    {
       "component": "block_aiplugin_nav",
       "name": "AI Dashboard Quick Links Block",
       "subtitle": "",
@@ -1453,7 +1481,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_aiplugin_nav.jpg",
       "spotlightEligible": true,
-      "order": 52,
+      "order": 53,
       "status": "ready",
       "hidden": false
     },
@@ -1481,7 +1509,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_aiconfig.jpg",
       "spotlightEligible": true,
-      "order": 53,
+      "order": 54,
       "status": "ready",
       "hidden": false
     },
@@ -1509,7 +1537,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/quizaccess_aigrader.jpg",
       "spotlightEligible": true,
-      "order": 54,
+      "order": 55,
       "status": "ready",
       "hidden": false
     },
@@ -1537,7 +1565,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/quizaccess_webcamproctor.jpg",
       "spotlightEligible": true,
-      "order": 55,
+      "order": 56,
       "status": "ready",
       "hidden": false
     },
@@ -1565,7 +1593,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_practicalassessment.jpg",
       "spotlightEligible": true,
-      "order": 56,
+      "order": 57,
       "status": "ready",
       "hidden": false
     },
@@ -1593,7 +1621,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_chirpvoice.jpg",
       "spotlightEligible": true,
-      "order": 57,
+      "order": 58,
       "status": "ready",
       "hidden": false
     },
@@ -1621,7 +1649,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_lmslabspages.jpg",
       "spotlightEligible": true,
-      "order": 58,
+      "order": 59,
       "status": "ready",
       "hidden": false
     },
@@ -1649,7 +1677,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_studentemail.jpg",
       "spotlightEligible": true,
-      "order": 59,
+      "order": 60,
       "status": "ready",
       "hidden": false
     },
@@ -1677,7 +1705,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/auth_studentemail.jpg",
       "spotlightEligible": true,
-      "order": 60,
+      "order": 61,
       "status": "ready",
       "hidden": false
     },
@@ -1705,7 +1733,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_rtocompliance.jpg",
       "spotlightEligible": true,
-      "order": 61,
+      "order": 62,
       "status": "ready",
       "hidden": false
     },
@@ -1733,7 +1761,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/assignfeedback_aipdf.jpg",
       "spotlightEligible": true,
-      "order": 62,
+      "order": 63,
       "status": "ready",
       "hidden": false
     },
@@ -1761,7 +1789,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_rplkit.jpg",
       "spotlightEligible": true,
-      "order": 63,
+      "order": 64,
       "status": "ready",
       "hidden": false
     },
@@ -1789,7 +1817,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_campion.jpg",
       "spotlightEligible": true,
-      "order": 64,
+      "order": 65,
       "status": "ready",
       "hidden": false
     },
@@ -1817,7 +1845,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_student_export.jpg",
       "spotlightEligible": true,
-      "order": 65,
+      "order": 66,
       "status": "ready",
       "hidden": false
     },
@@ -1845,7 +1873,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_certificatepro.jpg",
       "spotlightEligible": true,
-      "order": 66,
+      "order": 67,
       "status": "ready",
       "hidden": false
     },
@@ -1873,7 +1901,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/availability_workshopattendance.jpg",
       "spotlightEligible": true,
-      "order": 67,
+      "order": 68,
       "status": "ready",
       "hidden": false
     },
@@ -1901,7 +1929,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_labeldiagram.jpg",
       "spotlightEligible": true,
-      "order": 68,
+      "order": 69,
       "status": "ready",
       "hidden": false
     },
@@ -1929,7 +1957,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_trainingmatrix.jpg",
       "spotlightEligible": true,
-      "order": 69,
+      "order": 70,
       "status": "ready",
       "hidden": false
     },
@@ -1957,7 +1985,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_trainingpathways.jpg",
       "spotlightEligible": true,
-      "order": 70,
+      "order": 71,
       "status": "ready",
       "hidden": false
     },
@@ -1985,7 +2013,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_trainingmatrix.jpg",
       "spotlightEligible": true,
-      "order": 71,
+      "order": 72,
       "status": "ready",
       "hidden": false
     },
@@ -2013,7 +2041,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_trainingmatrix_teacher.jpg",
       "spotlightEligible": true,
-      "order": 72,
+      "order": 73,
       "status": "ready",
       "hidden": false
     },
@@ -2041,7 +2069,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_trainingpathways.jpg",
       "spotlightEligible": true,
-      "order": 73,
+      "order": 74,
       "status": "ready",
       "hidden": false
     },
@@ -2069,7 +2097,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_aisafetyhazards.jpg",
       "spotlightEligible": true,
-      "order": 74,
+      "order": 75,
       "status": "ready",
       "hidden": false
     },
@@ -2097,7 +2125,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_visuallearning.jpg",
       "spotlightEligible": true,
-      "order": 75,
+      "order": 76,
       "status": "ready",
       "hidden": false
     },
@@ -2125,7 +2153,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/assignsubmission_videoevidence.jpg",
       "spotlightEligible": true,
-      "order": 76,
+      "order": 77,
       "status": "ready",
       "hidden": false
     },
@@ -2153,7 +2181,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_aispeakwrite.jpg",
       "spotlightEligible": true,
-      "order": 77,
+      "order": 78,
       "status": "ready",
       "hidden": false
     },
@@ -2181,7 +2209,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_fastgrade.jpg",
       "spotlightEligible": true,
-      "order": 78,
+      "order": 79,
       "status": "ready",
       "hidden": false
     },
@@ -2209,7 +2237,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_evidencechecklist.jpg",
       "spotlightEligible": true,
-      "order": 79,
+      "order": 80,
       "status": "ready",
       "hidden": false
     },
@@ -2237,7 +2265,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_emailstudents.jpg",
       "spotlightEligible": true,
-      "order": 80,
+      "order": 81,
       "status": "ready",
       "hidden": false
     },
@@ -2265,7 +2293,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/tool_speedup.jpg",
       "spotlightEligible": true,
-      "order": 81,
+      "order": 82,
       "status": "ready",
       "hidden": false
     },
@@ -2293,7 +2321,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/theme_lmslabs.jpg",
       "spotlightEligible": true,
-      "order": 82,
+      "order": 83,
       "status": "ready",
       "hidden": false
     },
@@ -2321,7 +2349,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_aiscience.jpg",
       "spotlightEligible": true,
-      "order": 83,
+      "order": 84,
       "status": "ready",
       "hidden": false
     },
@@ -2349,7 +2377,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_aicoursebuilder.jpg",
       "spotlightEligible": true,
-      "order": 84,
+      "order": 85,
       "status": "ready",
       "hidden": false
     },
@@ -2377,7 +2405,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_aivirtualclassroom.jpg",
       "spotlightEligible": true,
-      "order": 85,
+      "order": 86,
       "status": "ready",
       "hidden": false
     },
@@ -2405,7 +2433,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_clientportal.jpg",
       "spotlightEligible": true,
-      "order": 86,
+      "order": 87,
       "status": "ready",
       "hidden": false
     },
@@ -2433,7 +2461,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_coursekit.jpg",
       "spotlightEligible": true,
-      "order": 87,
+      "order": 88,
       "status": "ready",
       "hidden": false
     },
@@ -2461,7 +2489,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_aitransparency.jpg",
       "spotlightEligible": true,
-      "order": 88,
+      "order": 89,
       "status": "ready",
       "hidden": false
     },
@@ -2489,7 +2517,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/assignsubmission_aideclaration.jpg",
       "spotlightEligible": true,
-      "order": 89,
+      "order": 90,
       "status": "ready",
       "hidden": false
     },
@@ -2517,7 +2545,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/quizaccess_aideclaration.jpg",
       "spotlightEligible": true,
-      "order": 90,
+      "order": 91,
       "status": "ready",
       "hidden": false
     },
@@ -2545,7 +2573,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_sellcourses.jpg",
       "spotlightEligible": true,
-      "order": 91,
+      "order": 92,
       "status": "ready",
       "hidden": false
     },
@@ -2573,7 +2601,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/enrol_sellcourses.jpg",
       "spotlightEligible": true,
-      "order": 92,
+      "order": 93,
       "status": "ready",
       "hidden": false
     },
@@ -2601,7 +2629,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_credly.jpg",
       "spotlightEligible": true,
-      "order": 93,
+      "order": 94,
       "status": "ready",
       "hidden": false
     },
@@ -2629,7 +2657,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/local_lmslabs_coach.jpg",
       "spotlightEligible": true,
-      "order": 94,
+      "order": 95,
       "status": "ready",
       "hidden": false
     },
@@ -2657,7 +2685,7 @@
       "includes": "",
       "image": "https://lms-labs.com/spotlight/block_trainingplan.jpg",
       "spotlightEligible": true,
-      "order": 95,
+      "order": 96,
       "status": "ready",
       "hidden": false
     }
