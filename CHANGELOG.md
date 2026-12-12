@@ -2,7 +2,9 @@
 
 All notable changes to this plugin will be documented in this file.
 
-## [2.7.18] - 2026-12-12
+## [2.7.19] - 2026-12-12
+
+Replaces 2.7.18, which was tagged but never released.
 
 ### Fixed
 - Updating a plugin from Quick Links no longer breaks the site while the files are copied. Quick Links used to
@@ -13,7 +15,11 @@ All notable changes to this plugin will be documented in this file.
   in one step. If anything fails (no permission, not enough disk space, a file that would not copy, the wrong
   plugin in the ZIP), the live version is left exactly as it was and the message says why.
 - Updates no longer need write permission on every file of the old version, only on the folder that holds it
-  (for example `theme/`).
+  (for example `theme/`). Old files that belong to another server user, and so cannot be deleted, are set aside
+  in a hidden folder that Moodle ignores, and Quick Links clears them on a later update.
+
+### Changed
+- Site Shield is now listed in Quick Links and Spotlight.
 
 Nothing for site administrators to do.
 

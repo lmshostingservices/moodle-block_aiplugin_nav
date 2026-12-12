@@ -162,6 +162,30 @@ class plugin_updater extends external_api {
     }
 
     /**
+     * Remove hidden folders left beside a plugin by earlier updates.
+     *
+     * After a swap the previous version is deleted, but files owned by another server user cannot be,
+     * so they stay behind in a hidden folder Moodle ignores. Clear those on the next update so they do
+     * not pile up. Only folders more than an hour old are touched, so an update running at the same
+     * moment keeps its own working folder.
+     *
+     * @param string $parent The folder that holds the plugin (for example theme/).
+     * @param string $base The plugin's folder name.
+     * @return void
+     */
+    private static function remove_leftovers(string $parent, string $base): void {
+        $patterns = [$parent . '/.' . $base . '.old-*', $parent . '/.' . $base . '.new-*'];
+        foreach ($patterns as $pattern) {
+            foreach (glob($pattern, GLOB_ONLYDIR | GLOB_NOSORT) ?: [] as $dir) {
+                $mtime = @filemtime($dir);
+                if ($mtime !== false && $mtime < time() - HOURSECS) {
+                    self::delete_directory($dir);
+                }
+            }
+        }
+    }
+
+    /**
      * Put a plugin's new files in place all at once, so the site never runs a half-copied plugin.
      *
      * The old way deleted the live folder and copied the new files in one by one. For a plugin that
@@ -194,6 +218,7 @@ class plugin_updater extends external_api {
             return 'Cannot write to ' . $parent . '. The web server user needs write permission on that folder '
                 . '(for example: chown www-data ' . $parent . '). Nothing was changed.';
         }
+        self::remove_leftovers($parent, $base);
         if (self::declared_component($sourcedir) !== $component) {
             $found = self::declared_component($sourcedir) ?? 'unknown';
             return "Component mismatch: requested '{$component}' but ZIP contains '{$found}'. Refusing to install.";

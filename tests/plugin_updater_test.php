@@ -148,4 +148,28 @@ final class plugin_updater_test extends \advanced_testcase {
         $this->assertStringContainsString('old', file_get_contents("$root/live/fake/lib.php"));
         $this->assertSame([], glob("$root/live/.fake*"));
     }
+
+    /**
+     * Hidden folders left by an earlier update are cleared; one from an update running now is kept.
+     */
+    public function test_old_leftovers_are_cleared(): void {
+        $this->resetAfterTest();
+        $root = make_request_directory();
+        $this->make_plugin("$root/live/fake", 'theme_fake', 'old');
+        $this->make_plugin("$root/new/fake", 'theme_fake', 'new');
+        mkdir("$root/live/.fake.old-20260101000000-aaaaaa/classes", 0777, true);
+        file_put_contents("$root/live/.fake.old-20260101000000-aaaaaa/classes/x.php", 'x');
+        touch("$root/live/.fake.old-20260101000000-aaaaaa", time() - 2 * HOURSECS);
+        mkdir("$root/live/.fake.new-20260101000000-bbbbbb");
+        touch("$root/live/.fake.new-20260101000000-bbbbbb", time() - 2 * HOURSECS);
+        mkdir("$root/live/.fake.new-20260101000000-cccccc");
+        mkdir("$root/live/.other.old-20260101000000-dddddd");
+        touch("$root/live/.other.old-20260101000000-dddddd", time() - 2 * HOURSECS);
+
+        $this->assertNull($this->call('swap_into_place', "$root/new/fake", "$root/live/fake", 'theme_fake'));
+
+        $this->assertStringContainsString('new', file_get_contents("$root/live/fake/lib.php"));
+        $this->assertSame(["$root/live/.fake.new-20260101000000-cccccc"], glob("$root/live/.fake*"));
+        $this->assertDirectoryExists("$root/live/.other.old-20260101000000-dddddd");
+    }
 }
