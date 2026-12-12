@@ -112,6 +112,130 @@ class plugin_updater extends external_api {
     }
 
     /**
+     * Total size in bytes of the files under a directory.
+     *
+     * @param string $dir The directory.
+     * @return int Bytes.
+     */
+    private static function directory_size(string $dir): int {
+        $total = 0;
+        $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS));
+        foreach ($it as $file) {
+            if ($file->isFile()) {
+                $total += $file->getSize();
+            }
+        }
+        return $total;
+    }
+
+    /**
+     * Every file under a directory, as relative path => size.
+     *
+     * @param string $dir The directory.
+     * @return array<string, int>
+     */
+    private static function file_sizes(string $dir): array {
+        $out = [];
+        $base = strlen(rtrim($dir, '/')) + 1;
+        $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS));
+        foreach ($it as $file) {
+            if ($file->isFile()) {
+                $out[substr($file->getPathname(), $base)] = $file->getSize();
+            }
+        }
+        ksort($out);
+        return $out;
+    }
+
+    /**
+     * The component a plugin folder's version.php declares, or null.
+     *
+     * @param string $dir The plugin folder.
+     * @return string|null
+     */
+    private static function declared_component(string $dir): ?string {
+        $vp = @file_get_contents($dir . '/version.php');
+        if ($vp === false || !preg_match('/\$plugin->component\s*=\s*[\'"]([^\'"]+)[\'"]/', $vp, $m)) {
+            return null;
+        }
+        return $m[1];
+    }
+
+    /**
+     * Put a plugin's new files in place all at once, so the site never runs a half-copied plugin.
+     *
+     * The old way deleted the live folder and copied the new files in one by one. For a plugin that
+     * every page loads (a theme especially), any request during those seconds found missing files
+     * ("Failed opening required theme/lmslabs/lib.php", "Class ... not found"), and a copy that stopped
+     * part way (permissions, a full disk, a timeout) left the folder broken.
+     *
+     * Now: check there is room and permission before anything changes; build the new version in a
+     * hidden folder beside the live one (same disk, so renames are instant); check every file arrived
+     * at its full size and version.php names the right plugin; then swap the two folders with two
+     * renames. The live path always holds either the whole old version or the whole new one. If
+     * anything fails before the swap, the live folder has not been touched.
+     *
+     * Hidden folders (names starting with a dot) are not valid plugin names, so Moodle ignores them.
+     *
+     * @param string $sourcedir The extracted new version.
+     * @param string $plugindir The live plugin folder (it need not exist yet).
+     * @param string $component The component the new version must declare.
+     * @return string|null Null when the new version is in place, otherwise why nothing was changed.
+     */
+    private static function swap_into_place(string $sourcedir, string $plugindir, string $component): ?string {
+        $parent = dirname($plugindir);
+        $base = basename($plugindir);
+        $token = date('YmdHis') . '-' . random_string(6);
+        $staging = $parent . '/.' . $base . '.new-' . $token;
+        $old = $parent . '/.' . $base . '.old-' . $token;
+
+        // 1. Before anything changes: permission and room for a second copy beside the live one.
+        if (!is_writable($parent)) {
+            return 'Cannot write to ' . $parent . '. The web server user needs write permission on that folder '
+                . '(for example: chown www-data ' . $parent . '). Nothing was changed.';
+        }
+        if (self::declared_component($sourcedir) !== $component) {
+            $found = self::declared_component($sourcedir) ?? 'unknown';
+            return "Component mismatch: requested '{$component}' but ZIP contains '{$found}'. Refusing to install.";
+        }
+        $needed = self::directory_size($sourcedir);
+        $free = @disk_free_space($parent);
+        if ($free !== false && $free < $needed * 2 + 10 * 1024 * 1024) {
+            return 'Not enough free disk space to install safely (needs about ' . display_size($needed * 2)
+                . ', ' . display_size((int)$free) . ' free). Nothing was changed.';
+        }
+
+        // 2. Build the new version beside the live one and check every file arrived whole.
+        if (!self::copy_directory($sourcedir, $staging) || self::file_sizes($staging) !== self::file_sizes($sourcedir)) {
+            self::delete_directory($staging);
+            return 'Could not write the new files next to ' . $plugindir . '. Nothing was changed.';
+        }
+
+        // 3. Swap. Between the two renames the folder is absent for a moment, never half-written.
+        $hadold = is_dir($plugindir);
+        if ($hadold && !@rename($plugindir, $old)) {
+            self::delete_directory($staging);
+            return 'Could not move the current version of ' . $component . ' aside. Nothing was changed.';
+        }
+        if (!@rename($staging, $plugindir)) {
+            if ($hadold) {
+                @rename($old, $plugindir);
+            }
+            self::delete_directory($staging);
+            return 'Could not put the new version of ' . $component . ' in place. The current version was kept.';
+        }
+
+        // 4. The old version goes; if it cannot be deleted (files owned by another user), it stays hidden.
+        if ($hadold) {
+            self::delete_directory($old);
+        }
+        if (function_exists('opcache_reset')) {
+            @opcache_reset();
+        }
+        return null;
+    }
+
+    /**
      * Check every entry name in a ZIP for path-traversal sequences.
      * Returns true if any entry is unsafe (zip-slip guard).
      *
@@ -295,15 +419,6 @@ class plugin_updater extends external_api {
                 ];
             }
 
-            // Check if we can write to the plugin directory itself.
-            if (is_dir($plugindir) && !is_writable($plugindir)) {
-                @unlink($zipfile);
-                return [
-                    'success' => false,
-                    'message' => 'Cannot write to existing plugin directory. Check file permissions.',
-                ];
-            }
-
             // Extract ZIP to temp location.
             $extractdir = $tempdir . '/extract_' . time();
             $zip = new \ZipArchive();
@@ -341,107 +456,16 @@ class plugin_updater extends external_api {
                 ];
             }
 
-            // Backup existing plugin.
-            $backupdir = null;
-            if (is_dir($plugindir)) {
-                $backupdir = $tempdir . '/' . $name . '_backup_' . time();
-                // Use copy instead of rename for cross-filesystem compatibility.
-                if (!self::copy_directory($plugindir, $backupdir)) {
-                    self::delete_directory($extractdir);
-                    @unlink($zipfile);
-                    return [
-                        'success' => false,
-                        'message' => 'Failed to backup existing plugin',
-                    ];
-                }
-                // Delete the original.
-                $overwritefallback = false;
-                if (!self::delete_directory($plugindir)) {
-                    // Delete_directory() failed — common on Moodle servers where the
-                    // plugin directory is owned by a different OS user than the web
-                    // server (e.g. root-owned files, www-data web server).
-                    // Fall back to overwriting files in-place: copy the new version
-                    // over the existing directory without deleting first.  Old files
-                    // that no longer exist in the new version are left behind, but
-                    // all functional files (version.php, classes/, etc.) are correctly
-                    // replaced, so Moodle runs the new code after the DB upgrade.
-                    if (self::copy_directory($sourcedir, $plugindir)) {
-                        $overwritefallback = true; // Copy already done — skip the block below.
-                    } else {
-                        // Even overwrite failed — restore from backup and give up.
-                        if ($backupdir && is_dir($backupdir)) {
-                            self::copy_directory($backupdir, $plugindir);
-                        }
-                        self::delete_directory($extractdir);
-                        @unlink($zipfile);
-                        return [
-                            'success' => false,
-                            'message' => 'Failed to update plugin files. The web server user does not have write permi' .
-                                'ssion on: ' . $plugindir . '. Run: chown -R www-data:www-data ' . $plugindir,
-                        ];
-                    }
-                }
-            } else {
-                $overwritefallback = false;
-            }
-
-            // Copy extracted files to plugin directory (skipped when overwrite fallback already ran).
-            if (!$overwritefallback && !self::copy_directory($sourcedir, $plugindir)) {
-                // Restore from backup if available.
-                if ($backupdir && is_dir($backupdir)) {
-                    self::copy_directory($backupdir, $plugindir);
-                }
+            // Put the new version in place all at once (see swap_into_place()).
+            $problem = self::swap_into_place($sourcedir, $plugindir, $component);
+            if ($problem !== null) {
                 self::delete_directory($extractdir);
                 @unlink($zipfile);
-                return [
-                    'success' => false,
-                    'message' => 'Failed to copy new plugin files to ' . $plugindir,
-                ];
-            }
-
-            // Verify the new version.php exists.
-            if (!file_exists($plugindir . '/version.php')) {
-                // Restore from backup.
-                self::delete_directory($plugindir);
-                if ($backupdir && is_dir($backupdir)) {
-                    self::copy_directory($backupdir, $plugindir);
-                }
-                self::delete_directory($extractdir);
-                @unlink($zipfile);
-                return [
-                    'success' => false,
-                    'message' => 'Invalid plugin: version.php not found after extraction',
-                ];
-            }
-
-            // Verify the installed plugin's component matches what was requested.
-            // Prevents a ZIP for plugin_a being silently installed under plugin_b's directory.
-            $versionphpcontent = @file_get_contents($plugindir . '/version.php');
-            if ($versionphpcontent !== false) {
-                if (
-                    !preg_match('/\$plugin->component\s*=\s*[\'"]([^\'"]+)[\'"]/', $versionphpcontent, $compmatches)
-                        || $compmatches[1] !== $component
-                ) {
-                    $foundcomponent = isset($compmatches[1]) ? $compmatches[1] : 'unknown';
-                    self::delete_directory($plugindir);
-                    if ($backupdir && is_dir($backupdir)) {
-                        self::copy_directory($backupdir, $plugindir);
-                    }
-                    self::delete_directory($extractdir);
-                    @unlink($zipfile);
-                    return [
-                        'success' => false,
-                        'message' => "Component mismatch: requested '{$component}' "
-                            . "but ZIP contains '{$foundcomponent}'. Refusing to install.",
-                    ];
-                }
+                return ['success' => false, 'message' => $problem];
             }
 
             // Clean up temp files.
             self::delete_directory($extractdir);
-            if ($backupdir) {
-                self::delete_directory($backupdir);
-            }
             @unlink($zipfile);
 
             // Reset plugin manager caches.
@@ -698,41 +722,12 @@ class plugin_updater extends external_api {
                 ];
             }
 
-            // Copy extracted files to plugin directory.
-            if (!self::copy_directory($sourcedir, $plugindir)) {
+            // Put the new plugin in place all at once (see swap_into_place()).
+            $problem = self::swap_into_place($sourcedir, $plugindir, $component);
+            if ($problem !== null) {
                 self::delete_directory($extractdir);
                 @unlink($zipfile);
-                return [
-                    'success' => false,
-                    'message' => 'Failed to copy plugin files to ' . $plugindir,
-                ];
-            }
-
-            // Verify the version.php exists.
-            if (!file_exists($plugindir . '/version.php')) {
-                self::delete_directory($plugindir);
-                self::delete_directory($extractdir);
-                @unlink($zipfile);
-                return [
-                    'success' => false,
-                    'message' => 'Invalid plugin: version.php not found after extraction',
-                ];
-            }
-
-            // Verify the installed plugin's component matches what was requested.
-            $vp = @file_get_contents($plugindir . '/version.php');
-            if (
-                $vp === false
-                    || !preg_match('/\$plugin->component\s*=\s*[\'"]([^\'"]+)[\'"]/', $vp, $m)
-                    || $m[1] !== $component
-            ) {
-                $found = $m[1] ?? 'unknown';
-                self::delete_directory($plugindir);
-                self::delete_directory($extractdir);
-                @unlink($zipfile);
-                return ['success' => false,
-                    'message' => "Component mismatch: requested '{$component}' "
-                        . "but ZIP contains '{$found}'. Refusing to install."];
+                return ['success' => false, 'message' => $problem];
             }
 
             // Clean up temp files.

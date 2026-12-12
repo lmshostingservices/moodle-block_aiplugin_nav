@@ -2,6 +2,21 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.18] - 2026-12-12
+
+### Fixed
+- Updating a plugin from Quick Links no longer breaks the site while the files are copied. Quick Links used to
+  delete the live folder and copy the new files in one by one, so for a few seconds any page found a half-copied
+  plugin. With the Premium SaaS theme, which every page loads, that showed as "Failed opening required
+  theme/lmslabs/lib.php" or "Class theme_lmslabs\admin\coresetting not found" until the copy finished. Now the new
+  version is built in a hidden folder beside the live one, every file is checked, and the two folders are swapped
+  in one step. If anything fails (no permission, not enough disk space, a file that would not copy, the wrong
+  plugin in the ZIP), the live version is left exactly as it was and the message says why.
+- Updates no longer need write permission on every file of the old version, only on the folder that holds it
+  (for example `theme/`).
+
+Nothing for site administrators to do.
+
 ## [2.7.17] - 2026-12-09
 
 ### Changed
