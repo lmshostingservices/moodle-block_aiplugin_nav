@@ -2,6 +2,15 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.20] - 2026-12-13
+
+### Changed
+- Spotlight's AI Content Creator card describes version 16: a free picture for every screen, the premium player and lesson menu, 20 knowledge-check question types, and "must pass each topic".
+- Site Shield's Spotlight text describes version 1.1.1.
+- The AI use declaration add-ons for assignments and quizzes are no longer shown in Spotlight on their own. They are hidden companions of AI Transparency, which stays listed.
+
+Nothing for site administrators to do.
+
 ## [2.7.19] - 2026-12-12
 
 Replaces 2.7.18, which was tagged but never released.
