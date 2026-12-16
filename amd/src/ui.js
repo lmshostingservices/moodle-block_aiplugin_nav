@@ -3758,9 +3758,15 @@ n = 0;
 
             var head = closestClass(e.target, 'ainav2-grphead');
             if (head) {
+                // Opening or closing a group instantly resizes everything below it inside
+                // this scrollable panel. Without compensation the panel's scroll position
+                // stays put while its content jumps up or down underneath it, so pin the
+                // clicked header to the same screen position across the toggle.
+                var beforeTop = head.getBoundingClientRect().top;
                 var g = head.parentNode;
                 var isOpen = g.classList.toggle('ainav2-open');
                 head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                els.plist.scrollTop += head.getBoundingClientRect().top - beforeTop;
                 return;
             }
 
