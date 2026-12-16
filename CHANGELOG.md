@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.21] - 2026-12-16
+
+### Fixed
+- Clicking a category group (Plugins / Settings / Manage / Reports) could make the panel jump up or down. Opening or closing a group instantly resized everything below it with no scroll compensation; the clicked group header is now kept at the same position on screen.
+
+Nothing for site administrators to do.
+
 ## [2.7.20] - 2026-12-13
 
 ### Changed
