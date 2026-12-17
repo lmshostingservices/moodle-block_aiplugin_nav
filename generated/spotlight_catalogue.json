@@ -787,13 +787,13 @@
     },
     {
       "component": "mod_verifyid",
-      "name": "AI Verify ID",
+      "name": "Verify ID",
       "subtitle": "",
       "category": "grading",
       "type": "Activity",
       "accent": "#0ea5e9",
       "accent2": "#6366f1",
-      "description": "AI-powered identity verification with face and name matching. Compares webcam photos against ID documents, extracts names from IDs, and validates against user profiles. Weighted scoring: 60% face similarity + 40% name match.",
+      "description": "Identity check for Moodle. Learners upload a photo of their ID and take a webcam photo; built-in checks in the learner's own browser compare the faces and find their Moodle name on the ID, so photos never leave your Moodle site. Overall score: 60% face match + 40% name match, with trainer review for borderline checks.",
       "features": [
         "Webcam photo comparison",
         "ID name extraction",
@@ -804,7 +804,7 @@
         "value": "Face",
         "label": "and name matching"
       },
-      "docs": "https://lms-labs.com/docs/ai-verify-id",
+      "docs": "https://lms-labs.com/docs/verify-id",
       "usage": "",
       "includes": "",
       "image": "https://lms-labs.com/spotlight/mod_verifyid.jpg",

@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.23] - 2026-12-17
+
+### Changed
+- The identity activity is now listed as "Verify ID" (it was "AI Verify ID"), with its new description and its docs link at lms-labs.com/docs/verify-id. The old docs address still redirects.
+
+Nothing for site administrators to do.
+
 ## [2.7.22] - 2026-12-17
 
 ### Fixed
