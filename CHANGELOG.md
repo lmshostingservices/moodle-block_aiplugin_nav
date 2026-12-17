@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.22] - 2026-12-17
+
+### Fixed
+- Updating or installing a plugin through Quick Links could fail with a generic error and no detail, most often for the Premium SaaS theme at 13MB — by far the largest download in the catalogue. The download, extraction and file copy now get the same "don't let the host's execution-time or memory limit kill this request part-way" guard that the database-upgrade step already had, so a large plugin has the time and memory it needs to finish instead of being cut off mid-install on ordinary hosting.
+
+Nothing for site administrators to do.
+
 ## [2.7.21] - 2026-12-16
 
 ### Fixed
