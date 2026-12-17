@@ -309,6 +309,15 @@ class plugin_updater extends external_api {
         // SESSION LOCK: Release before ZIP download HTTP call.
         \core\session\manager::write_close();
 
+        // Downloading, extracting and copying a plugin ZIP twice (staging, then the final
+        // swap) is exactly the kind of request a host's default execution-time or memory
+        // limit kills silently — leaving the browser with nothing but a generic AJAX
+        // failure and no server message to show. run_upgrade() below already guards the
+        // database-upgrade step the same way; this step needs it just as much, and more so
+        // for a large plugin like the theme (its ZIP alone is over 13MB).
+        \core_php_time_limit::raise();
+        raise_memory_limit(MEMORY_EXTRA);
+
         $component      = clean_param($params['component'], PARAM_COMPONENT);
         $downloadurl    = clean_param($params['downloadurl'], PARAM_URL);
         $expectedsha256 = $params['expectedsha256'];
@@ -581,6 +590,12 @@ class plugin_updater extends external_api {
 
         // SESSION LOCK: Release before ZIP install HTTP call.
         \core\session\manager::write_close();
+
+        // Same reasoning as auto_update_plugin() above: a fresh install downloads,
+        // extracts and copies the same ZIP, and deserves the same guard against a
+        // host's default execution-time or memory limit killing the request part-way.
+        \core_php_time_limit::raise();
+        raise_memory_limit(MEMORY_EXTRA);
 
         $component      = clean_param($params['component'], PARAM_COMPONENT);
         $downloadurl    = clean_param($params['downloadurl'], PARAM_URL);
