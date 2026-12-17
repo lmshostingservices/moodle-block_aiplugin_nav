@@ -231,7 +231,7 @@ class block_aiplugin_nav extends block_base {
                 'category' => 'ai_content',
             ],
             'mod_verifyid' => [
-                'name' => 'AI Verify ID',
+                'name' => 'Verify ID',
                 'plugin_type' => 'mod',
                 'plugin_name' => 'verifyid',
                 'settings_url' => '/admin/settings.php?section=modsettingverifyid',
@@ -985,14 +985,15 @@ class block_aiplugin_nav extends block_base {
                 'access' => 'Course > Add activity > AI Smart Workbook',
             ],
             [
-                'name' => 'AI Verify ID',
+                'name' => 'Verify ID',
                 'component' => 'mod_verifyid',
                 'plugin_type' => 'mod',
                 'plugin_name' => 'verifyid',
                 'icon' => 'user-check',
                 'category' => 'ai_ux',
-                'description' => 'AI-powered identity verification using face comparison with configurable similarity thresholds.',
-                'access' => 'Course > Add activity > AI Verify ID',
+                'description' => 'Identity check that matches the ID photo and name with a webcam photo,'
+                    . ' in the learner\'s browser.',
+                'access' => 'Course > Add activity > Verify ID',
             ],
             [
                 'name' => 'AI RTO Compliance',

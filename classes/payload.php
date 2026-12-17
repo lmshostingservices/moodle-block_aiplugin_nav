@@ -75,9 +75,9 @@ class block_aiplugin_nav_payload {
                                         // Workbook, AI Course Format — all in "content".
         'ai_media'      => 'media', // AI Video Activity, AI Slideshow, AI SCORM Voiceover.
         'ai_rto'        => 'rto', // AI RTO Compliance, RTO Compliance Dashboard.
-        'ai_ux'         => 'site', // AI Verify ID, AI Support, AI Login Designer — all
+        'ai_ux'         => 'site', // Verify ID, AI Support, AI Login Designer — all
                                         // Three sit in the mockup's Plugins "site" group.
-                                        // NOTE: the mockup's *Settings* row for AI Verify ID
+                                        // NOTE: the mockup's *Settings* row for Verify ID
                                         // tags it 'access' instead — a genuine inconsistency
                                         // in the mockup itself. We follow the Plugins-panel
                                         // (GROUPS) placement as primary. See payload_notes.md.
@@ -200,7 +200,7 @@ class block_aiplugin_nav_payload {
         'AI Practical Assessment' => 'ai-practical-assessment',
         'AI Smart Workbook' => 'smart-workbook',
         'AI RTO Compliance' => 'rto-compliance',
-        'AI Verify ID' => 'ai-verify-id',
+        'Verify ID' => 'verify-id',
         'AI Support' => 'ai-support',
         'AI SCORM Voiceover' => 'ai-voiceover',
         'AI Video Conference' => 'ai-video-conference',
