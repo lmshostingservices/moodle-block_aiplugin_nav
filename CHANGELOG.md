@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.24] - 2026-12-23
+
+### Added
+- AI SCORM Voiceover's new site-wide coverage report (every SCORM activity, how much of its narration is cached, a "Play it through" link) is now listed in Quick Links' Reports menu, once a site has updated the plugin to version 1.2.0 or later. On an older version the entry is left out automatically, so the link never 404s.
+
+Nothing for site administrators to do.
+
 ## [2.7.23] - 2026-12-17
 
 ### Changed

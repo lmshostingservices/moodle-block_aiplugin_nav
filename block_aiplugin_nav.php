@@ -259,6 +259,7 @@ class block_aiplugin_nav extends block_base {
                 'plugin_type' => 'local',
                 'plugin_name' => 'chirpvoice',
                 'settings_url' => '/admin/settings.php?section=local_chirpvoice',
+                'report_url' => '/local/chirpvoice/report.php',
                 'icon' => 'headset',
                 'category' => 'ai_media',
             ],
