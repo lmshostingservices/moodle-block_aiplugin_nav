@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.25] - 2026-12-24
+
+### Fixed
+- Certificate Pro now appears correctly in Quick Links: it was missing from the Settings/Reports dropdown (it only showed in the Plugin Manager grid before), and its Docs button pointed at the wrong page. Both are fixed.
+
+Nothing for site administrators to do.
+
 ## [2.7.24] - 2026-12-23
 
 ### Added
