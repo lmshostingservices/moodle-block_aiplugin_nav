@@ -89,18 +89,26 @@ here yet; ask Jamie before assuming a specific client site is or isn't current.
   logic.
 - 24 Dec 2026: on wcet-online-training.bindt.org (BINDT), `local_chirpvoice` 1.2.14 was
   installed and correctly detected (`is_plugin_installed()` true, settings page resolved),
-  but its `report_url` entry still never appeared in the Reports dropdown even on the
-  current Quick Links 2.7.24, with caches purged and the exact same report.php URL
-  returning 200 when fetched directly. The `is_file($CFG->dirroot . $reporturl)` check in
-  `build_settings_manage_reports()` (classes/payload.php) was returning a false negative —
-  most likely PHP's realpath/stat cache on that host holding a stale "missing" result from
-  before the plugin was upgraded (file didn't exist at that path yet, then did, and the
-  cache — `realpath_cache_ttl`, default 120s, lives across requests on a persistent worker
-  — never got invalidated for that exact path since nothing else in the request touches it).
-  Fix (2.7.25): `clearstatcache(true, $reportfile)` immediately before the `is_file()` call.
-  Moodle's own "Purge caches" does NOT clear this — it only purges Moodle's own MUC/theme/js
-  caches, never PHP's realpath/stat cache or opcache. Lesson: a report/settings/manage entry
-  that's correctly registered but still missing from Quick Links, with the installed Quick
-  Links version confirmed current, points next at a stale `is_file()`/`file_exists()` result
-  on that specific host — add `clearstatcache()` rather than chasing the registry or install
-  state further.
+  but its coverage report still never appeared in the Reports dropdown even on the current
+  Quick Links 2.7.24, with caches purged and the exact same report.php URL returning 200
+  when fetched directly. Initial diagnosis (wrongly) assumed `local_chirpvoice`'s entry in
+  `get_master_plugin_registry()` *did* carry a `report_url` (it's right there in the file,
+  with `'report_url' => '/local/chirpvoice/report.php'`) and that the live `is_file()` check
+  in `build_settings_manage_reports()` (classes/payload.php) was returning a stale false
+  negative from PHP's realpath/stat cache — shipped as 2.7.26's `clearstatcache(true,
+  $reportfile)` fix. That fix is harmless but **could never have solved the actual bug**: as
+  the entry above (24 Dec 2026, dead-code discovery) explains, `get_master_plugin_registry()`
+  never reaches that literal array at all — it early-returns the decoded
+  `generated/master_registry.php` catalogue blob instead. Decoding that blob (both in this
+  repo and in the actual downloaded 2.7.24 release ZIP) showed `local_chirpvoice` with a
+  `settings_url` but **no `report_url` key whatsoever** — so the Reports dropdown never had
+  anything to gate on `is_file()` in the first place; nothing was stale, the key was simply
+  missing from the data that's actually live. The literal array's `report_url` for
+  `local_chirpvoice` is years of accumulated dead code that never shipped. Fix (2.7.27):
+  added `report_url` + `report_name` to `local_chirpvoice`'s entry in the base64 JSON blob in
+  `generated/master_registry.php` (hand-patched, same method used for `mod_certificatepro`
+  above — the real generator script isn't in this repo). Lesson: when a report/settings/manage
+  entry seems "correctly registered but still missing" from Quick Links, **decode the actual
+  `generated/master_registry.php` blob and check the field is really there** before trusting
+  anything read from the literal array further down the file, and before assuming a caching
+  bug — the literal array will confidently show you a field that was never live.

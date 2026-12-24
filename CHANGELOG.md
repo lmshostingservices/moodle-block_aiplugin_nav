@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.27] - 2026-12-24
+
+### Fixed
+- AI SCORM Voiceover's coverage report now actually appears in the Reports dropdown. The 2.7.24/2.7.25 "report_url" entry only existed in this plugin's own unused legacy code path — the generated catalogue data that Quick Links really reads from never had a report_url for AI SCORM Voiceover at all, so the earlier `clearstatcache()` fix (2.7.26) could never have shown it. Added the missing report_url (and report_name) to the generated master catalogue.
+
+Nothing for site administrators to do.
+
 ## [2.7.26] - 2026-12-24
 
 ### Fixed
