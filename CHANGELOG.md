@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.28] - 2026-12-24
+
+### Fixed
+- AI Visual Learning (mod_visuallearning) had no entry at all in this block: it did not appear in the Settings/Manage dropdowns, the Plugin Manager grid, or get a Docs link, even though the plugin itself has been live since 1.19.21. Added it to `get_master_plugin_registry()` and `get_complete_plugin_registry()` (icon `image`, category `ai_media`, settings URL `modsettingvisuallearning`) and to the Docs-URL table (`ai-visual-learning`, which already resolves live on lms-labs.com/docs). Teachers using the AI Dashboard Quick Links block can now find and manage it there.
+
+Nothing for site administrators to do; the entry appears automatically once this version is installed.
+
 ## [2.7.27] - 2026-12-24
 
 ### Fixed

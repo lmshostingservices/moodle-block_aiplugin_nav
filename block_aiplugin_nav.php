@@ -190,6 +190,14 @@ class block_aiplugin_nav extends block_base {
                 'icon' => 'book-open',
                 'category' => 'ai_content',
             ],
+            'mod_visuallearning' => [
+                'name' => 'AI Visual Learning',
+                'plugin_type' => 'mod',
+                'plugin_name' => 'visuallearning',
+                'settings_url' => '/admin/settings.php?section=modsettingvisuallearning',
+                'icon' => 'image',
+                'category' => 'ai_media',
+            ],
             'mod_aiknowledgecheck' => [
                 'name' => 'AI Knowledge Check',
                 'plugin_type' => 'mod',
@@ -872,6 +880,17 @@ class block_aiplugin_nav extends block_base {
                 'description' => 'Create interactive SCORM slideshows with AI-generated images, voiceovers in 52 languages, and e' .
                     'mbedded activities.',
                 'access' => 'Course > Add activity > AI Content Creator',
+            ],
+            [
+                'name' => 'AI Visual Learning',
+                'component' => 'mod_visuallearning',
+                'plugin_type' => 'mod',
+                'plugin_name' => 'visuallearning',
+                'icon' => 'image',
+                'category' => 'ai_media',
+                'description' => 'Narrated, illustrated lessons played in a full-space picture/card player, with AI-generated scen' .
+                    'es and voiceover.',
+                'access' => 'Course > Add activity > AI Visual Learning',
             ],
             [
                 'name' => 'AI Knowledge Check',

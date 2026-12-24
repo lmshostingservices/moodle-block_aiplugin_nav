@@ -112,3 +112,37 @@ here yet; ask Jamie before assuming a specific client site is or isn't current.
   `generated/master_registry.php` blob and check the field is really there** before trusting
   anything read from the literal array further down the file, and before assuming a caching
   bug — the literal array will confidently show you a field that was never live.
+- 24 Dec 2026: Jamie asked to double check the "AI Visual Learning has no Quick Links entry"
+  finding before trusting it ("are you sure?????"). Re-checking turned up something worse than
+  "zero entry": `grep -i visuallearning block_aiplugin_nav.php` genuinely found nothing in the
+  **literal** `get_master_plugin_registry()`/`get_complete_plugin_registry()` arrays further
+  down the file — but those literal arrays are long-dead code (both functions
+  `return require(__DIR__ . '/generated/...registry.php')` several lines **before** reaching
+  them; see the 24 Dec entry above about `local_chirpvoice` for the same trap). The real,
+  live data is the base64 JSON blob in `generated/master_registry.php` and
+  `generated/complete_registry.php`, and mod_visuallearning **did** have an entry there — just
+  a broken, stale one: no `plugin_type`/`plugin_name` keys in `master_registry.php` (added
+  circa the 1.15.0 era, before those keys were required), a settings-page URL wrongly stuffed
+  into `report_url` instead of `settings_url`, an icon (`puzzle-piece`) that was never in
+  `amd/src/ui.js`'s `ICONS` map, category `ai_content` instead of `ai_media`, and a stale
+  description referencing long-gone 1.15.0 "Try it practice" copy. Net effect: because
+  `build_settings_manage_reports()` calls `is_plugin_installed($plugin['plugin_type'],
+  $plugin['plugin_name'])` and both were missing/null, the plugin was silently `continue`d out
+  of the Settings/Manage/Reports dropdowns entirely — and even if that hadn't skipped it, the
+  mislabelled `report_url` would have shown it as a fake "Report" linking to its own settings
+  page. The well-formed `complete_registry.php` entry meant it likely still rendered as a tile
+  in the Plugin Manager grid, which is probably why a first pass could look "mostly fine".
+  Fixed by hand-patching both base64 blobs (same method as the `local_chirpvoice`/
+  `mod_certificatepro` fixes above — the real generator, `scripts/generate-plugin-catalogue.ts`,
+  isn't in this repo) to a correct, matching entry in both: `plugin_type: mod`,
+  `plugin_name: visuallearning`, `settings_url` (not `report_url`) pointing at
+  `modsettingvisuallearning`, icon `image` (a real `ICONS` key), category `ai_media` (already
+  mapped to the new contract category `media`), and a current description. Also added the
+  `DOCS_OVERRIDE` entry ('AI Visual Learning' => 'ai-visual-learning') in `classes/payload.php`
+  — confirmed `lms-labs.com/docs/ai-visual-learning` returns 200 — so the Docs pill now
+  resolves too. Also added matching entries to the **literal** dead-code arrays in
+  `block_aiplugin_nav.php` for human readers/future greps, even though they never execute.
+  Released as 2.7.28. **Lesson, stated twice now so it sticks: never grep or edit the literal
+  arrays in `block_aiplugin_nav.php` as if they were live — always decode and patch the
+  `generated/*.php` base64 blobs, and when a plugin "isn't showing up", check for a
+  malformed/stale entry in the blob before concluding there is no entry at all.**

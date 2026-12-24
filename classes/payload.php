@@ -193,6 +193,7 @@ class block_aiplugin_nav_payload {
         'AI Essay Grader' => 'ai-grader',
         'AI Quiz Maker' => 'ai-quiz-maker',
         'AI Content Creator' => 'ai-content-creator',
+        'AI Visual Learning' => 'ai-visual-learning',
         'AI Knowledge Check' => 'ai-knowledge-check',
         'AI Video Activity' => 'ai-video-activity',
         'AI Learning Activities' => 'ai-learning-activities',
