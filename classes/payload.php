@@ -225,7 +225,7 @@ class block_aiplugin_nav_payload {
         'AI Vocab Master' => 'ai-vocab-master',
         'AI Login Designer' => 'ai-login-designer',
         'Beacon — Reports & Analytics' => 'beacon',
-        'Certificate Pro' => 'rto-compliance',
+        'Certificate Pro' => 'certificate-pro',
         'Slides' => 'slides',
         'My Progress' => 'my-progress',
         'My Students Progress' => 'my-students-progress',
