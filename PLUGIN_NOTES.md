@@ -87,7 +87,7 @@ here yet; ask Jamie before assuming a specific client site is or isn't current.
   Lesson: when a plugin "isn't showing" in Quick Links, check the installed version of
   `block_aiplugin_nav` on that exact site before suspecting the registries or the compare
   logic.
-- 24 Dec 2026: on wcet-online-training.bindt.org (BINDT), `local_chirpvoice` 1.2.14 was
+- 24 Dec 2026: on one client site, `local_chirpvoice` 1.2.14 was
   installed and correctly detected (`is_plugin_installed()` true, settings page resolved),
   but its coverage report still never appeared in the Reports dropdown even on the current
   Quick Links 2.7.24, with caches purged and the exact same report.php URL returning 200

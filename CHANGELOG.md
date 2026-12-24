@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.29] - 2026-12-25
+
+### Changed
+- Tidied the release notes that ship with the plugin. Nothing changes in how Quick Links works.
+
+Nothing for site administrators to do.
+
 ## [2.7.28] - 2026-12-24
 
 ### Fixed
@@ -19,7 +26,7 @@ Nothing for site administrators to do.
 ## [2.7.26] - 2026-12-24
 
 ### Fixed
-- A report link could stay missing from the Quick Links Reports menu on some sites even after both the plugin and Quick Links itself were fully up to date (seen with AI SCORM Voiceover's coverage report on a BINDT site) — a stale PHP file-existence cache was holding on to a "not found" result from before the plugin was upgraded. The check is now refreshed on every load, so an existing report shows up without needing a server restart.
+- A report link could stay missing from the Quick Links Reports menu on some sites even after both the plugin and Quick Links itself were fully up to date (seen with AI SCORM Voiceover's coverage report) — a stale PHP file-existence cache was holding on to a "not found" result from before the plugin was upgraded. The check is now refreshed on every load, so an existing report shows up without needing a server restart.
 
 Nothing for site administrators to do.
 
