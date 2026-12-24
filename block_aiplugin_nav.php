@@ -888,8 +888,8 @@ class block_aiplugin_nav extends block_base {
                 'plugin_name' => 'visuallearning',
                 'icon' => 'image',
                 'category' => 'ai_media',
-                'description' => 'Narrated, illustrated lessons played in a full-space picture/card player, with AI-generated scen' .
-                    'es and voiceover.',
+                'description' => 'Narrated, illustrated lessons played in a full-space picture/card player, with AI-generated ' .
+                    'scenes and voiceover.',
                 'access' => 'Course > Add activity > AI Visual Learning',
             ],
             [
