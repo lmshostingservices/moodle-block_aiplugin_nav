@@ -999,6 +999,14 @@ class block_aiplugin_nav_payload {
 
             // A report page that this installed version does not have yet is left out, so the link never 404s.
             $reportfile = $CFG->dirroot . strtok((string) ($plugin['report_url'] ?? ''), '?');
+            // PHP's realpath/stat cache can hold a stale "missing" result for a path that was
+            // genuinely absent earlier in this worker's lifetime (e.g. before a plugin upgrade
+            // added the file), for up to realpath_cache_ttl seconds, and isn't guaranteed to
+            // revalidate before this is_file() call runs. Clear it for this exact path first so
+            // the check reflects what's actually on disk right now, not a cached miss from
+            // before the plugin was updated (seen live: local_chirpvoice's report.php existed
+            // and rendered fine, but this check still reported it missing).
+            clearstatcache(true, $reportfile);
             if (!empty($plugin['report_url']) && is_file($reportfile)) {
                 $reports[] = [
                     'name'  => $plugin['report_name'] ?? $plugin['name'],

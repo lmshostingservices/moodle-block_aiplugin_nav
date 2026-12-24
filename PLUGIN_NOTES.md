@@ -87,3 +87,20 @@ here yet; ask Jamie before assuming a specific client site is or isn't current.
   Lesson: when a plugin "isn't showing" in Quick Links, check the installed version of
   `block_aiplugin_nav` on that exact site before suspecting the registries or the compare
   logic.
+- 24 Dec 2026: on wcet-online-training.bindt.org (BINDT), `local_chirpvoice` 1.2.14 was
+  installed and correctly detected (`is_plugin_installed()` true, settings page resolved),
+  but its `report_url` entry still never appeared in the Reports dropdown even on the
+  current Quick Links 2.7.24, with caches purged and the exact same report.php URL
+  returning 200 when fetched directly. The `is_file($CFG->dirroot . $reporturl)` check in
+  `build_settings_manage_reports()` (classes/payload.php) was returning a false negative —
+  most likely PHP's realpath/stat cache on that host holding a stale "missing" result from
+  before the plugin was upgraded (file didn't exist at that path yet, then did, and the
+  cache — `realpath_cache_ttl`, default 120s, lives across requests on a persistent worker
+  — never got invalidated for that exact path since nothing else in the request touches it).
+  Fix (2.7.25): `clearstatcache(true, $reportfile)` immediately before the `is_file()` call.
+  Moodle's own "Purge caches" does NOT clear this — it only purges Moodle's own MUC/theme/js
+  caches, never PHP's realpath/stat cache or opcache. Lesson: a report/settings/manage entry
+  that's correctly registered but still missing from Quick Links, with the installed Quick
+  Links version confirmed current, points next at a stale `is_file()`/`file_exists()` result
+  on that specific host — add `clearstatcache()` rather than chasing the registry or install
+  state further.
