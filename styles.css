@@ -1939,7 +1939,7 @@ html[data-bs-theme="dark"] .ainav2 .ainav2-alert .ainav2-act:active {
 
 /* ---- install receipt: what the last unlocks actually cost ---- */
 .ainav2 .ainav2-spend {
-    margin: 0 0 14px;
+    margin: 14px 18px 14px;
     border: 1px solid color-mix(in srgb, var(--ok) 30%, var(--line));
     background: linear-gradient(180deg, var(--ok-soft), var(--surface));
     border-radius: var(--r);

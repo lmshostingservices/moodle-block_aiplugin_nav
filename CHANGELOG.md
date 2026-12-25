@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.30] - 2026-12-25
+
+### Fixed
+- The "credits deducted" receipt card had no left/right/top margin, so it sat flush with the block's edges instead of lining up with the tile and card rows above and below it. Its edges now match theirs.
+
+Nothing for site administrators to do.
+
 ## [2.7.29] - 2026-12-25
 
 ### Changed

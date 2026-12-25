@@ -70,6 +70,17 @@ plugin ecosystem together on one page.
   `report_url` logic expects (it's left out automatically on an older version, by design
   — not a bug if a brand-new report link doesn't show everywhere at once).
 
+- 25 Dec 2026: `.ainav2-spend` (the "credits deducted" receipt, `amd/src/ui.js` `renderSpend()`)
+  had `margin: 0 0 14px` in `styles.css` — no left/right/top margin at all. It sits as a plain
+  sibling `<div>` between `.ainav2-core` and `.ainav2-cards`, both of which are `display:grid`
+  and get their own 18px left/right inset from padding on the grid container itself; `.ainav2-home`
+  has no padding of its own. Because `.ainav2-spend` isn't a grid, it had nothing giving it a
+  matching inset, so it rendered flush with the block's outer edges while the tile/card rows
+  above and below stayed indented — visibly misaligned. Fixed by giving `.ainav2-spend` itself
+  `margin: 14px 18px 14px` to match. Released as 2.7.30. Lesson: any one-off non-grid section
+  dropped between `.ainav2-core`/`.ainav2-cards`/`.ainav2-strip` needs its own explicit 18px
+  left/right margin — it won't inherit the grid siblings' inset for free.
+
 ## Client sites
 Internal nav/dashboard block — likely present on most/all client sites running LMS Labs
 plugins, not a short named list. No definitive per-client install-version inventory kept
