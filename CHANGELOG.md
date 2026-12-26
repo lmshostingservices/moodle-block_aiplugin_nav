@@ -2,6 +2,13 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.7.31] - 2026-12-26
+
+### Changed
+- Removed an unused catalogue entry for a plugin made for a single site. It was already hidden on every site, so nothing changes in what Quick Links shows.
+
+Nothing for site administrators to do.
+
 ## [2.7.30] - 2026-12-25
 
 ### Fixed
@@ -982,8 +989,7 @@ Follows 2.7.8. Brings in the Moodle 5.3 fixes and the credentials change that we
 
 ### Fixed
 - **Client-only plugins no longer appear in the block on any site.** A strict client-only build
-  such as `qbehaviour_wilkinsoncoutts` was previously still shown wherever it was installed. It
-  is now dropped on the same terms as a testing build — never listed anywhere — and stays
+  was previously still shown wherever it was installed. It is now dropped on the same terms as a testing build — never listed anywhere — and stays
   reachable through Moodle's normal plugin pages.
 
 ## [2.5.23] - 2026-09-01
@@ -1241,9 +1247,8 @@ Findings from an adversarial review of the 2.5.x rewrite. All of these were ship
   is actually running would remove their means of configuring or updating it.
 - The testing check no longer depends on an exact-case description match, so a capitalisation
   slip in a future registry entry cannot quietly put a testing build back on offer.
-- Client-specific builds are excluded on the same terms. Wilkinson Coutts Question Behaviour
-  is a single-client plugin that sits in the shared registry and was being offered to every
-  site. Components named in the payload's private list are dropped from the catalogue unless
+- Client-specific builds are excluded on the same terms. A single-client plugin sat in the
+  shared registry and was being offered to every site. Components named in the payload's private list are dropped from the catalogue unless
   the site already runs one. Savepoint 2026083052.
 
 ## [2.5.10] - 2026-08-30

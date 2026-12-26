@@ -631,11 +631,6 @@ class block_aiplugin_nav_payload {
                 continue;
             }
 
-            // Client-specific builds are treated the same way as testing builds: never on
-            // offer, kept only where the site already runs one.
-            if ($status === 'ready' && in_array($component, self::PRIVATE_COMPONENTS, true)) {
-                $status = 'private';
-            }
             // A ready catalogue identity is not an installable release. The versions
             // service can advertise status=ready with version=not-found, zipExists=false.
             // Keep its row as a truthful preview without an unlock or a price.
@@ -651,11 +646,10 @@ class block_aiplugin_nav_payload {
             // Testing entries stay hidden unless the generated catalogue explicitly marks
             // one as public testing metadata. Public testing rows are informational only:
             // the UI renders them disabled and the payload withholds every action URL.
-            // Client-specific builds are dropped on the same terms: a strict client-only
-            // build must never surface in this block on any site, including the client's
-            // own, where it stays reachable through Moodle's normal plugin pages.
+            // Builds made for one site are never added to the registries. If one ever were,
+            // any status other than ready would drop it here on the same terms.
             $publictesting = $status === 'testing' && !empty($plugin['public_testing']);
-            if (($status === 'testing' && !$publictesting) || $status === 'private') {
+            if ($status === 'testing' && !$publictesting) {
                 continue;
             }
 
@@ -1029,18 +1023,6 @@ class block_aiplugin_nav_payload {
 
         return ['settings' => $settings, 'manage' => $manage, 'reports' => $reports];
     }
-
-    /**
-     * Components that are never offered for install from the block.
-     *
-     * These are client-commissioned or site-specific builds that happen to sit in the shared
-     * registry. They are not products, so listing them in the catalogue offers other
-     * customers something they cannot have. As with testing builds they are dropped unless
-     * the site already runs one, in which case the row stays so it can still be managed.
-     */
-    const PRIVATE_COMPONENTS = [
-        'qbehaviour_wilkinsoncoutts',
-    ];
 
     /**
      * Components that are not approved for release and must never appear in this block.

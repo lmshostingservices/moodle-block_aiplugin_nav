@@ -1563,16 +1563,6 @@ class block_aiplugin_nav extends block_base {
                 'description' => 'Student Evidence Export.',
                 'access' => 'Site admin > Plugins',
             ],
-            [
-                'name' => 'Wilkinson Coutts Question Behaviour',
-                'component' => 'qbehaviour_wilkinsoncoutts',
-                'plugin_type' => 'qbehaviour',
-                'plugin_name' => 'wilkinsoncoutts',
-                'icon' => 'box',
-                'category' => 'other',
-                'description' => 'Wilkinson Coutts Question Behaviour.',
-                'access' => 'Site admin > Plugins',
-            ],
             // Testing-stage builds. They stay in the registry so the release pipeline's
             // cross-plugin completeness check can see them, but carry 'status' => 'testing'
             // so payload.php drops them from the catalogue unless the site already runs one
